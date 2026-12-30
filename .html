@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yzxhha - Personal Homepage</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #0d1117;
+            --card: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --text-bright: #f0f6fc;
+            --accent: #58a6ff;
+            --accent2: #3fb950;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* Language toggle */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        .lang-switch button {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 6px;
+            transition: all 0.2s;
+        }
+        .lang-switch button:hover { border-color: var(--accent); color: var(--accent); }
+        .lang-switch button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        
+        /* Container */
+        .container { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
+        
+        /* Hero */
+        .hero { text-align: center; margin-bottom: 60px; }
+        .hero h1 { font-size: 2.5em; color: var(--text-bright); margin-bottom: 10px; }
+        .hero .subtitle { font-size: 1.2em; color: var(--accent); margin-bottom: 15px; }
+        .hero .desc { max-width: 500px; margin: 0 auto; font-size: 0.95em; }
+        
+        /* Sections */
+        .section { margin-bottom: 50px; }
+        .section h2 { color: var(--text-bright); font-size: 1.5em; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: border-color 0.2s;
+        }
+        .card:hover { border-color: var(--accent); }
+        .card h3 { color: var(--accent); margin-bottom: 8px; }
+        .card p { font-size: 0.9em; margin-bottom: 10px; }
+        .card a { color: var(--accent2); text-decoration: none; font-size: 0.85em; }
+        .card a:hover { text-decoration: underline; }
+        .card .badges { margin-top: 10px; }
+        .card .badges span {
+            display: inline-block;
+            background: #21262d;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2px 10px;
+            font-size: 0.75em;
+            margin-right: 6px;
+            margin-top: 4px;
+        }
+        
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .contact-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            transition: border-color 0.2s;
+        }
+        .contact-item:hover { border-color: var(--accent); color: var(--accent); }
+        .contact-item .icon { font-size: 1.3em; }
+        
+        /* Footer */
+        footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); font-size: 0.85em; color: #484f58; }
+        
+        /* Language display */
+        .lang-zh { display: none; }
+        body[data-lang="zh"] .lang-en { display: none; }
+        body[data-lang="zh"] .lang-zh { display: block; }
+        body[data-lang="zh"] .lang-zh-inline { display: inline; }
+        body[data-lang="en"] .lang-zh-inline { display: none; }
+        .lang-zh-inline { display: none; }
+    </style>
+</head>
+<body data-lang="en">
+
+    <!-- Language Switch -->
+    <div class="lang-switch">
+        <button onclick="switchLang('en')" id="btn-en" class="active">EN</button>
+        <button onclick="switchLang('zh')" id="btn-zh">中文</button>
+    </div>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <h1>yzxhha</h1>
+            <div class="subtitle">
+                <span class="lang-en">Student Developer & Open Source Enthusiast</span>
+                <span class="lang-zh">学生开发者 / 开源爱好者</span>
+            </div>
+            <div class="desc">
+                <span class="lang-en">Middle school student from Tianjin, China. Self-taught in programming, building offline tools with zero dependencies.</span>
+                <span class="lang-zh">来自中国天津的中学生，自学编程，专注于构建零依赖的离线工具。</span>
+            </div>
+        </div>
+
+        <!-- About -->
+        <div class="section">
+            <h2>
+                <span class="lang-en">About Me</span>
+                <span class="lang-zh">关于我</span>
+            </h2>
+            <div class="card">
+                <p>
+                    <span class="lang-en">Hi! I'm a middle school student who loves coding. I build practical tools that run offline — no framework, no server, just pure functionality. I'm also into SDR (RTL-SDR v6), amateur radio (studying for my license), and ESP32 projects.</span>
+                    <span class="lang-zh">你好！我是一名热爱编程的中学生。我开发实用的离线工具——无框架、无服务器，纯粹的功能。同时我也玩 SDR（RTL-SDR v6）、业余无线电（备考执照中）和 ESP32 项目。</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="section">
+            <h2>
+                <span class="lang-en">Projects</span>
+                <span class="lang-zh">项目</span>
+            </h2>
+            
+            <div class="card">
+                <h3>🌱 Douya HTML Studio</h3>
+                <p>
+                    <span class="lang-en">Offline drag-and-drop HTML page builder for Windows & Android. Zero frontend dependencies. Export single self-contained .html files.</span>
+                    <span class="lang-zh">Windows 和 Android 平台的离线拖拽式 HTML 页面构建器。零前端依赖，导出独立的 .html 文件。</span>
+                </p>
+                <div class="badges">
+                    <span>v3.0.0</span>
+                    <span>Windows</span>
+                    <span>Android</span>
+                    <span>Offline</span>
+                </div>
+                <p style="margin-top:10px;">
+                    <a href="https://github.com/yzxhha/douya-html-studio" target="_blank">GitHub →</a>
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📡 douya-sdr-suite</h3>
+                <p>
+                    <span class="lang-en">SDR toolkit collection. (In development)</span>
+                    <span class="lang-zh">SDR 工具集。（开发中）</span>
+                </p>
+                <div class="badges">
+                    <span>SDR</span>
+                    <span>RTL-SDR</span>
+                    <span>WIP</span>
+                </div>
+                <p style="margin-top:10px;">
+                    <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank">GitHub →</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="section">
+            <h2>
+                <span class="lang-en">Contact</span>
+                <span class="lang-zh">联系方式</span>
+            </h2>
+            <div class="contact-grid">
+                <a href="https://github.com/yzxhha" target="_blank" class="contact-item">
+                    <span class="icon">💻</span>
+                    <span>GitHub</span>
+                </a>
+                <a href="mailto:wangminghan8888@outlook.com" class="contact-item">
+                    <span class="icon">📧</span>
+                    <span>Email</span>
+                </a>
+                <a href="https://space.bilibili.com/" target="_blank" class="contact-item">
+                    <span class="icon">📺</span>
+                    <span>Bilibili</span>
+                </a>
+                <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" class="contact-item">
+                    <span class="icon">📦</span>
+                    <span>
+                        <span class="lang-en">Downloads</span>
+                        <span class="lang-zh">下载</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 yzxhha · MIT License · <span class="lang-en">Built with zero dependencies</span><span class="lang-zh">零依赖构建</span></p>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            document.body.setAttribute('data-lang', lang);
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+        }
+    </script>
+</body>
+</html>
