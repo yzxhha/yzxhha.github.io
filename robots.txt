@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yzxhha.qd.je/sitemap.xml
+Sitemap: https://yzxhha.dpdns.org/sitemap.xml

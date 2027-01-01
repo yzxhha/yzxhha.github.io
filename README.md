@@ -1,6 +1,6 @@
-# yzxhha.qd.je
+# yzxhha.dpdns.org
 
-个人主页，托管于 GitHub Pages：<https://yzxhha.qd.je>
+个人主页，托管于 Cloudflare Pages：<https://yzxhha.dpdns.org>
 
 零依赖静态站点：没有构建步骤、没有 npm、没有框架，改完直接 push 即可上线。
 
@@ -52,4 +52,4 @@ python -m http.server 8000
 
 ---
 
-Personal homepage hosted with GitHub Pages: <https://yzxhha.qd.je>
+Personal homepage hosted on Cloudflare Pages: <https://yzxhha.dpdns.org>

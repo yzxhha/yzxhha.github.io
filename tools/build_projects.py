@@ -12,7 +12,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 YEAR = datetime.date.today().year
-SITE = "https://yzxhha.qd.je"
+SITE = "https://yzxhha.dpdns.org"
 GH = "https://github.com/yzxhha"
 
 # ---------------------------------------------------------------- 项目数据
@@ -382,9 +382,9 @@ def code_block(code):
 
 def head(title_zh, title_en, desc, canonical, depth):
     """depth：相对站点根的层级，项目详情页为 2，总览页为 1。"""
-    css = "/assets/style.css?v=4"
-    p_css = "/projects/assets/projects.css?v=2"
-    p_js = "/projects/assets/projects.js?v=2"
+    css = "/assets/style.css?v=6"
+    p_css = "/projects/assets/projects.css?v=6"
+    p_js = "/projects/assets/projects.js?v=6"
     return """<!DOCTYPE html>
 <html lang="zh-CN" data-lang="zh" data-title-zh="%(tz)s" data-title-en="%(te)s">
 <head>
@@ -394,7 +394,7 @@ def head(title_zh, title_en, desc, canonical, depth):
 
     <meta name="description" content="%(desc)s">
     <meta name="author" content="yzxhha">
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#070a0f">
     <meta name="color-scheme" content="dark">
     <link rel="canonical" href="%(canonical)s">
     <meta property="og:type" content="article">
@@ -402,7 +402,7 @@ def head(title_zh, title_en, desc, canonical, depth):
     <meta property="og:title" content="%(tz)s">
     <meta property="og:description" content="%(desc)s">
     <meta property="og:url" content="%(canonical)s">
-    <meta property="og:image" content="https://yzxhha.qd.je/assets/og.png">
+    <meta property="og:image" content="https://yzxhha.dpdns.org/assets/og.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -444,11 +444,11 @@ def foot():
             <p>
                 &copy; 2026 yzxhha
                 <span class="sep">·</span>
-                <span class="en">Built with zero dependencies, hosted on GitHub Pages</span>
-                <span class="zh">零依赖构建 · 托管于 GitHub Pages</span>
+                <span class="en">Zero-dependency build · hosted on Cloudflare Pages</span>
+                <span class="zh">零依赖构建 · 托管于 Cloudflare Pages</span>
             </p>
             <p class="footer-links">
-                <a href="/">yzxhha.qd.je</a>
+                <a href="/">yzxhha.dpdns.org</a>
                 <span class="sep">·</span>
                 <a href="/projects/">项目总览</a>
                 <span class="sep">·</span>
@@ -457,7 +457,7 @@ def foot():
         </div>
     </footer>
 
-    <script src="/projects/assets/projects.js?v=2" defer></script>
+    <script src="/projects/assets/projects.js?v=6" defer></script>
 </body>
 </html>
 """

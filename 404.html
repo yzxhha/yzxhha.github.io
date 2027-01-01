@@ -6,160 +6,125 @@
     <title>404 · 页面走丢了</title>
     <meta name="description" content="这个页面不存在，回到 yzxhha 的主页看看项目。">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#070a0f">
     <meta name="color-scheme" content="dark">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/assets/style.css?v=4">
+    <link rel="stylesheet" href="/assets/style.css?v=6">
     <style>
         .notfound {
             min-height: 100vh;
             display: grid;
             place-items: center;
-            text-align: center;
-            padding: 40px 22px;
+            padding: clamp(40px, 8vw, 80px) 22px;
         }
 
-        .notfound .code {
-            font-size: clamp(3rem, 14vw, 6rem);
+        .nf-card {
+            max-width: 620px;
+            text-align: center;
+        }
+
+        .nf-code {
+            font-family: var(--mono);
+            font-size: clamp(3rem, 12vw, 5.4rem);
             font-weight: 800;
             line-height: 1;
-            letter-spacing: 4px;
-            color: #7aa7ff;
-            text-shadow: 0 12px 40px rgba(74, 168, 255, 0.35), 0 0 1px rgba(163, 113, 247, 0.6);
+            letter-spacing: 3px;
+            background: linear-gradient(180deg, #ffffff 10%, #4aa8ff 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
-        .notfound h1 {
-            margin-top: 14px;
-            font-size: 1.3rem;
-            color: var(--text-bright);
+        .nf-card h1 {
+            margin-top: 16px;
+            font-size: clamp(1.15rem, 2.6vw, 1.4rem);
         }
 
-        .notfound p {
+        .nf-card p {
             margin-top: 10px;
-            color: var(--text-dim);
+            color: var(--ink-dim);
             font-size: 0.92rem;
         }
 
-        .notfound .actions {
-            margin-top: 26px;
+        .nf-card .actions {
+            justify-content: center;
         }
 
         .quick-links {
-            margin-top: 34px;
-            padding-top: 22px;
-            border-top: 1px solid var(--border);
+            margin-top: 36px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
             font-size: 0.82rem;
-            color: var(--text-dim);
+            color: var(--ink-faint);
         }
 
         .quick-links ul {
-            list-style: none;
-            margin-top: 10px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
+            gap: 8px 18px;
+            margin-top: 12px;
         }
 
-        .quick-links li a {
-            display: inline-block;
-            padding: 6px 12px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            background: var(--card);
-            color: var(--text);
-            font-size: 0.8rem;
+        .quick-links a {
+            color: var(--ink-dim);
         }
 
-        .quick-links li a:hover {
-            border-color: var(--accent);
+        .quick-links a:hover {
             color: var(--accent);
             opacity: 1;
-        }
-
-        .lang-btn {
-            position: fixed;
-            top: 18px;
-            right: 18px;
         }
     </style>
 </head>
 <body>
-    <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN</button>
-
     <main class="notfound">
-        <div>
-            <div class="code">404</div>
+        <div class="nf-card">
+            <p class="nf-code" aria-hidden="true">404</p>
             <h1>
-                <span class="en">This page does not exist</span>
-                <span class="zh">这个页面不存在</span>
+                <span class="zh">这个页面走丢了</span>
+                <span class="en">This page wandered off</span>
             </h1>
             <p>
-                <span class="en">The link may be broken, or the page may have moved.</span>
-                <span class="zh">链接可能写错了，或者页面已经搬走了。</span>
+                <span class="zh">地址可能拼错了，或者这个页面已经被我挪走了。</span>
+                <span class="en">The address may be misspelled, or this page has moved.</span>
             </p>
 
             <div class="actions">
                 <a class="btn btn-primary" href="/">
-                    <span class="en">Back home</span>
                     <span class="zh">回到首页</span>
+                    <span class="en">Back home</span>
                 </a>
-                <a class="btn" href="https://github.com/yzxhha" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn" href="/projects/">
+                    <span class="zh">看项目</span>
+                    <span class="en">Browse projects</span>
+                </a>
             </div>
 
             <div class="quick-links">
-                <span class="en">Looking for a project?</span>
-                <span class="zh">在找一个项目？</span>
+                <span class="zh">也可以从这里进</span>
+                <span class="en">Or pick a shortcut</span>
                 <ul>
-                    <li><a href="https://github.com/yzxhha/douya-html-studio">Douya HTML Studio</a></li>
-                    <li><a href="https://github.com/yzxhha/douya-sdr-suite">douya-sdr-suite</a></li>
-                    <li><a href="https://github.com/yzxhha/douya-freq-log">douya-freq-log</a></li>
-                    <li><a href="https://github.com/yzxhha?tab=repositories">
-                        <span class="en">All repos</span>
-                        <span class="zh">全部仓库</span>
-                    </a></li>
+                    <li><a href="/#about"><span class="zh">关于</span><span class="en">About</span></a></li>
+                    <li><a href="/#skills"><span class="zh">技能</span><span class="en">Skills</span></a></li>
+                    <li><a href="/#log"><span class="zh">更新记录</span><span class="en">Log</span></a></li>
+                    <li><a href="/#contact"><span class="zh">联系</span><span class="en">Contact</span></a></li>
+                    <li><a href="https://github.com/yzxhha" target="_blank" rel="noopener">GitHub</a></li>
                 </ul>
             </div>
         </div>
     </main>
 
     <script>
-        /* 404 页也要记住上次选择的语言 */
+        /* 404 页只做一件事：记住上次选的语言，按钮能切换 */
         (function () {
             var root = document.documentElement;
-            var btn = document.getElementById('langBtn');
-            var key = 'yzxhha-lang';
-
-            function apply(lang) {
-                root.setAttribute('data-lang', lang);
-                root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
-                if (btn) {
-                    btn.textContent = lang === 'zh' ? 'EN' : '中文';
-                    btn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
-                }
-            }
-
             var saved = null;
-            try {
-                saved = localStorage.getItem(key);
-            } catch (error) {
-                saved = null;
-            }
-
-            apply(saved === 'en' ? 'en' : 'zh');
-
-            if (btn) {
-                btn.addEventListener('click', function () {
-                    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-                    apply(next);
-                    try {
-                        localStorage.setItem(key, next);
-                    } catch (error) {
-                        /* 忽略 */
-                    }
-                });
+            try { saved = localStorage.getItem('yzxhha-lang'); } catch (e) {}
+            if (saved === 'en' || saved === 'zh') {
+                root.setAttribute('data-lang', saved);
+                root.setAttribute('lang', saved === 'zh' ? 'zh-CN' : 'en');
             }
         })();
     </script>

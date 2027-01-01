@@ -7,9 +7,9 @@
 
     <meta name="description" content="yzxhha 的个人主页：来自天津的学生开发者，做零依赖的离线工具 —— 豆芽HTML编辑器、豆芽SDR套件、ESP32 小硬件。">
     <meta name="author" content="yzxhha">
-    <meta name="theme-color" content="#0a0e14">
+    <meta name="theme-color" content="#070a0f">
     <meta name="color-scheme" content="dark">
-    <link rel="canonical" href="https://yzxhha.qd.je/">
+    <link rel="canonical" href="https://yzxhha.dpdns.org/">
 
     <!-- 社交分享 -->
     <meta property="og:type" content="website">
@@ -18,20 +18,21 @@
     <meta property="og:locale:alternate" content="en_US">
     <meta property="og:title" content="yzxhha · 学生开发者 / 开源爱好者">
     <meta property="og:description" content="零依赖的离线工具：可视化 HTML 编辑器、跨平台 SDR 套件、ESP32 硬件项目。">
-    <meta property="og:url" content="https://yzxhha.qd.je/">
-    <meta property="og:image" content="https://yzxhha.qd.je/assets/og.png">
+    <meta property="og:url" content="https://yzxhha.dpdns.org/">
+    <meta property="og:image" content="https://yzxhha.dpdns.org/assets/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="yzxhha — 学生开发者 / 开源爱好者">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="yzxhha · 学生开发者 / 开源爱好者">
     <meta name="twitter:description" content="零依赖的离线工具：可视化 HTML 编辑器、跨平台 SDR 套件、ESP32 硬件项目。">
-    <meta name="twitter:image" content="https://yzxhha.qd.je/assets/og.png">
+    <meta name="twitter:image" content="https://yzxhha.dpdns.org/assets/og.png">
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="assets/style.css?v=5">
+    <link rel="preload" href="assets/style.css?v=6" as="style">
+    <link rel="stylesheet" href="assets/style.css?v=6">
 
     <script type="application/ld+json">
     {
@@ -39,8 +40,8 @@
         "@type": "Person",
         "name": "yzxhha",
         "alternateName": "一只小晗晗",
-        "url": "https://yzxhha.qd.je/",
-        "image": "https://yzxhha.qd.je/assets/og.png",
+        "url": "https://yzxhha.dpdns.org/",
+        "image": "https://yzxhha.dpdns.org/assets/og.png",
         "email": "wangminghan8888@outlook.com",
         "jobTitle": "学生开发者",
         "description": "来自中国天津的学生开发者，做零依赖的离线工具。",
@@ -53,187 +54,227 @@
     </script>
 </head>
 <body>
-    <!-- ===== 滚动进度条 ===== -->
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
 
     <!-- ===== 顶栏 ===== -->
     <header class="site-header">
         <div class="wrap header-inner">
             <a class="brand" href="#top">
                 <span class="dot" aria-hidden="true"></span>
-                <span>yzxhha</span>
+                <span class="brand-name">yzxhha</span>
             </a>
 
             <nav class="nav" aria-label="主导航">
-                <a href="#about"><span class="en">About</span><span class="zh">关于</span></a>
-                <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
-                <a href="#skills"><span class="en">Skills</span><span class="zh">技能</span></a>
-                <a href="#log"><span class="en">Log</span><span class="zh">记录</span></a>
-                <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+                <a href="#projects"><span class="zh">项目</span><span class="en">Projects</span></a>
+                <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+                <a href="#skills"><span class="zh">技能</span><span class="en">Skills</span></a>
+                <a href="#log"><span class="zh">记录</span><span class="en">Log</span></a>
+                <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
             </nav>
 
-            <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN</button>
+            <div class="header-tools">
+                <a class="gh" href="https://github.com/yzxhha" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.14.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                    <span>GitHub</span>
+                </a>
+                <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN</button>
+            </div>
         </div>
     </header>
 
-    <main id="top">
+    <main id="main">
         <!-- ===== 首屏 ===== -->
-        <section class="hero">
-            <div class="wrap">
-                <p class="kicker">
-                    <span class="en">Open source · Zero dependencies · Offline first</span>
-                    <span class="zh">全部开源 · 零依赖 · 离线优先</span>
-                </p>
+        <section class="hero" id="top">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <p class="pill">
+                        <span class="pill-dot" aria-hidden="true"></span>
+                        <span class="zh">在维护 5 个项目 · 全部 MIT</span>
+                        <span class="en">5 projects in maintenance · all MIT</span>
+                    </p>
 
-                <div class="avatar" aria-hidden="true">Y</div>
+                    <h1>yzxhha</h1>
 
-                <h1>yzxhha</h1>
-                <p class="role">
-                    <span class="en">Student Developer &amp; Open Source Enthusiast</span>
-                    <span class="zh">学生开发者 / 开源爱好者</span>
-                </p>
-                <p class="intro">
-                    <span class="en">Middle-school student from Tianjin, China. I build offline tools with zero dependencies — download, double-click, done.</span>
-                    <span class="zh">来自中国天津的中学生。我做零依赖的离线工具 —— 下载、双击、就能用。</span>
-                </p>
+                    <p class="role">
+                        <span class="zh">学生开发者 / 开源爱好者</span>
+                        <span class="en">Student developer &amp; open source enthusiast</span>
+                    </p>
 
-                <div class="actions">
-                    <a class="btn btn-primary" href="#projects">
-                        <span class="en">Browse projects</span>
-                        <span class="zh">看看项目</span>
-                    </a>
-                    <a class="btn" href="https://github.com/yzxhha" target="_blank" rel="noopener">
-                        <span>GitHub</span>
-                    </a>
-                    <a class="btn" href="#contact">
-                        <span class="en">Get in touch</span>
-                        <span class="zh">联系我</span>
-                    </a>
+                    <p class="intro">
+                        <span class="zh">来自中国天津的中学生。我做零依赖的离线工具 —— 下载、双击、就能用。</span>
+                        <span class="en">Middle-school student from Tianjin, China. I build offline tools with zero dependencies — download, double-click, done.</span>
+                    </p>
+
+                    <div class="actions">
+                        <a class="btn btn-primary" href="#projects">
+                            <span class="zh">看看项目</span>
+                            <span class="en">Browse projects</span>
+                        </a>
+                        <a class="btn" href="/projects/">
+                            <span class="zh">项目总览</span>
+                            <span class="en">All projects</span>
+                        </a>
+                        <a class="btn btn-ghost" href="mailto:wangminghan8888@outlook.com">
+                            <span class="zh">写信给我</span>
+                            <span class="en">Email me</span>
+                        </a>
+                    </div>
+
+                    <ul class="facts">
+                        <li>
+                            <b><span class="zh">天津</span><span class="en">Tianjin</span></b>
+                            <span class="zh">所在地</span><span class="en">Location</span>
+                        </li>
+                        <li>
+                            <b><span class="zh">自学</span><span class="en">Self-taught</span></b>
+                            <span class="zh">怎么学的</span><span class="en">How I learned</span>
+                        </li>
+                        <li>
+                            <b><span class="zh">零依赖</span><span class="en">Zero deps</span></b>
+                            <span class="zh">技术偏好</span><span class="en">Preference</span>
+                        </li>
+                    </ul>
                 </div>
 
-                <div class="stats">
-                    <div class="stat">
-                        <b>7</b>
-                        <span class="en">Public repos</span>
-                        <span class="zh">公开仓库</span>
+                <aside class="console" aria-label="快速了解 / Quick facts">
+                    <div class="console-bar">
+                        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+                        <em>yzxhha — zsh</em>
                     </div>
-                    <div class="stat">
-                        <b>5</b>
-                        <span class="en">Active projects</span>
-                        <span class="zh">在维护项目</span>
-                    </div>
-                    <div class="stat">
-                        <b>2</b>
-                        <span class="en">Platforms</span>
-                        <span class="zh">发布平台</span>
-                    </div>
-                    <div class="stat">
-                        <b>MIT</b>
-                        <span class="en">License</span>
-                        <span class="zh">开源协议</span>
-                    </div>
-                </div>
+                    <pre><code><span class="c">$</span> whoami
+yzxhha — 学生开发者 / 开源爱好者
+
+<span class="c">$</span> pwd
+Tianjin, China
+
+<span class="c">$</span> ls projects/
+douya-html-studio/      douya-sdr-suite/
+douya-freq-log/         esp32-sdr-console/
+python-packaging-tool/  drosophila-brain-cells-ai/
+
+<span class="c">$</span> cat motto.txt
+零依赖 · 离线优先 · MIT</code></pre>
+                    <p class="console-note">
+                        <span class="zh">这些项目都在 GitHub 上开源，下载即可离线运行。</span>
+                        <span class="en">All of it is open source on GitHub and runs offline once downloaded.</span>
+                    </p>
+                </aside>
             </div>
         </section>
 
-        <!-- ===== 关于 ===== -->
-        <section id="about">
+        <!-- ===== 数据条 ===== -->
+        <div class="wrap">
+            <div class="stats-strip">
+                <div class="stat">
+                    <b>6</b>
+                    <span class="zh">个项目</span><span class="en">Projects</span>
+                </div>
+                <div class="stat">
+                    <b>4</b>
+                    <span class="zh">已发布版本</span><span class="en">Published releases</span>
+                </div>
+                <div class="stat">
+                    <b>7</b>
+                    <span class="zh">公开仓库</span><span class="en">Public repos</span>
+                </div>
+                <div class="stat">
+                    <b>MIT</b>
+                    <span class="zh">开源协议</span><span class="en">License</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 精选 ===== -->
+        <section class="sec" id="featured">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>
-                        <span class="en">About</span>
-                        <span class="zh">关于我</span>
-                    </h2>
-                    <p>
-                        <span class="en">A short version, and what I'm building right now.</span>
-                        <span class="zh">简单介绍一下，以及最近在忙什么。</span>
-                    </p>
+                <div class="sec-head">
+                    <span class="sec-no">01</span>
+                    <div class="sec-copy">
+                        <h2><span class="zh">先看这两个</span><span class="en">Start here</span></h2>
+                        <p>
+                            <span class="zh">两个从零写到发布的项目：一个编辑器，一个信号套件。</span>
+                            <span class="en">Two projects taken from scratch to release: an editor and a signal suite.</span>
+                        </p>
+                    </div>
                 </div>
 
-                <div class="about-grid">
-                    <article class="card about-text reveal">
-                        <p>
-                            <span class="en">Hi, I'm yzxhha. I'm a middle-school student from Tianjin, China, and I taught myself to code. Rather than piling up frameworks, I prefer things that “just work”: no runtime to install, no server to reach, no account to register — you download it and double-click.</span>
-                            <span class="zh">你好，我是 yzxhha，一名来自天津的中学生，编程是自学的。比起堆框架，我更喜欢做「下载就能用」的东西：不用装环境、不用连服务器、不用注册账号，双击就运行。</span>
-                        </p>
-                        <p>
-                            <span class="en">Outside of code I tinker with RTL-SDR and amateur radio (studying for my license), and build small ESP32 gadgets with screens and knobs.</span>
-                            <span class="zh">写代码之外，我折腾 RTL-SDR 和业余无线电（正在备考执照），也做带屏幕和旋钮的 ESP32 小硬件。</span>
-                        </p>
+                <div class="feature-grid">
+                    <article class="feature reveal">
+                        <div class="feature-media">
+                            <img src="/projects/assets/shots/en-desktop-editor.jpg" alt="豆芽HTML编辑器桌面版界面 / Douya HTML Studio desktop UI" width="1280" height="762" loading="lazy" decoding="async">
+                            <span class="badge-float">v5.0.0</span>
+                        </div>
+                        <div class="feature-body">
+                            <p class="eyebrow">
+                                <span class="zh">桌面 + 安卓 · 中英双语</span>
+                                <span class="en">Desktop + Android · bilingual</span>
+                            </p>
+                            <h3><a href="/projects/douya-html-studio/">Douya HTML Studio</a></h3>
+                            <p class="desc">
+                                <span class="zh">拖拽式可视化 HTML 编辑器。把文字、按钮、动效拖到画布上，点一下改字，导出一个自包含的 .html 文件。</span>
+                                <span class="en">A drag-and-drop visual HTML builder. Drop text, buttons and animations on a canvas, click to type, export one self-contained .html file.</span>
+                            </p>
+                            <ul class="ticks">
+                                <li><span class="zh">19 种模块、图层与 30 步撤销</span><span class="en">19 module types, layers, 30-step undo</span></li>
+                                <li><span class="zh">导出单文件，不请求任何外部资源</span><span class="en">Single-file export with zero external requests</span></li>
+                                <li><span class="zh">草稿自动存在本地，不联网不上传</span><span class="en">Drafts stay local — no network, no upload</span></li>
+                            </ul>
+                            <div class="links">
+                                <a href="/projects/douya-html-studio/"><span class="zh">项目详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" rel="noopener"><span class="zh">下载</span><span class="en">Download</span> →</a>
+                            </div>
+                        </div>
                     </article>
 
-                    <aside class="card now-card reveal">
-                        <h3>
-                            <span class="en">Now</span>
-                            <span class="zh">最近在做</span>
-                        </h3>
-                        <ul class="now-list">
-                            <li>
-                                <span class="en">Expanding modules in the SDR suite and packaging both desktop &amp; Android builds.</span>
-                                <span class="zh">扩充豆芽SDR套件的功能模块，双端打包发布。</span>
-                            </li>
-                            <li>
-                                <span class="en">An ESP32 handheld terminal: TFT screen + rotary knob + BLE debugging.</span>
-                                <span class="zh">ESP32 掌上终端：TFT 屏、旋钮交互与 BLE 调试。</span>
-                            </li>
-                            <li>
-                                <span class="en">English docs and polish for Douya HTML Studio.</span>
-                                <span class="zh">豆芽HTML编辑器的英文文档与细节打磨。</span>
-                            </li>
-                        </ul>
-                    </aside>
-                </div>
-
-                <div class="principles">
-                    <div class="principle reveal">
-                        <b>01</b>
-                        <h4>
-                            <span class="en">Zero dependencies</span>
-                            <span class="zh">零依赖</span>
-                        </h4>
-                        <p>
-                            <span class="en">No package manager, no runtime to install. Unzip and run.</span>
-                            <span class="zh">不装运行库、不装包管理器，解压就能跑。</span>
-                        </p>
-                    </div>
-                    <div class="principle reveal">
-                        <b>02</b>
-                        <h4>
-                            <span class="en">Offline first</span>
-                            <span class="zh">离线优先</span>
-                        </h4>
-                        <p>
-                            <span class="en">Works with the network cable pulled out. No account, no upload.</span>
-                            <span class="zh">拔了网线也能用，不要账号、不上传数据。</span>
-                        </p>
-                    </div>
-                    <div class="principle reveal">
-                        <b>03</b>
-                        <h4>
-                            <span class="en">Small and readable</span>
-                            <span class="zh">小而可读</span>
-                        </h4>
-                        <p>
-                            <span class="en">Code you can read in one sitting, without a build system.</span>
-                            <span class="zh">一个下午能读完的代码，不需要构建系统。</span>
-                        </p>
-                    </div>
+                    <article class="feature reveal">
+                        <div class="feature-media">
+                            <div class="art tone-purple" aria-hidden="true">
+                                <span class="art-glyph">📡</span>
+                                <span class="art-cap">17 modules · 8 decoders</span>
+                            </div>
+                            <span class="badge-float">v1.0.1</span>
+                        </div>
+                        <div class="feature-body">
+                            <p class="eyebrow">
+                                <span class="zh">Windows + Android · 共用 C DSP 核心</span>
+                                <span class="en">Windows + Android · one shared C DSP core</span>
+                            </p>
+                            <h3><a href="/projects/douya-sdr-suite/">douya-sdr-suite</a></h3>
+                            <p class="desc">
+                                <span class="zh">跨平台 SDR 全功能套件：17 个功能模块、8 类解码器，桌面用 Python/Tkinter，安卓用 Kotlin + Compose + JNI，底层同一套 C 代码。</span>
+                                <span class="en">A cross-platform SDR toolkit: 17 modules and 8 decoder families over one C DSP core, with a Python/Tkinter desktop build and a Kotlin + Compose + JNI Android build.</span>
+                            </p>
+                            <ul class="ticks">
+                                <li><span class="zh">频谱、瀑布、解调、录音一体</span><span class="en">Spectrum, waterfall, demodulation and recording in one place</span></li>
+                                <li><span class="zh">同一套 C 核心，双端行为一致</span><span class="en">One C core, identical behaviour on both platforms</span></li>
+                                <li><span class="zh">支持 RTL-SDR 与常见调制方式</span><span class="en">Works with RTL-SDR and common modulation modes</span></li>
+                            </ul>
+                            <div class="links">
+                                <a href="/projects/douya-sdr-suite/"><span class="zh">项目详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank" rel="noopener"><span class="zh">源码</span><span class="en">Source</span> →</a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- ===== 项目 ===== -->
-        <section id="projects">
+        <section class="sec" id="projects">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>
-                        <span class="en">Projects</span>
-                        <span class="zh">项目</span>
-                    </h2>
-                    <p>
-                        <span class="en">Open source, offline-first, no frameworks required. <a href="/projects/">See all six projects →</a></span>
-                        <span class="zh">全部开源，离线优先，不依赖任何框架。<a href="/projects/">看全部六个项目的详情 →</a></span>
-                    </p>
+                <div class="sec-head">
+                    <span class="sec-no">02</span>
+                    <div class="sec-copy">
+                        <h2><span class="zh">全部项目</span><span class="en">All projects</span></h2>
+                        <p>
+                            <span class="zh">六个项目，一条原则：双击就能离线运行。</span>
+                            <span class="en">Six projects, one rule: offline after a double-click.</span>
+                        </p>
+                    </div>
+                    <a class="sec-more" href="/projects/">
+                        <span class="zh">项目总览</span><span class="en">Overview</span> →
+                    </a>
                 </div>
 
                 <div class="projects-grid">
@@ -242,28 +283,19 @@
                             <span class="glyph" aria-hidden="true">🌱</span>
                             <span class="ver">v5.0.0</span>
                         </div>
-                        <h3><a href="/projects/douya-html-studio/">Douya HTML Studio</a></h3>
-                        <p>
-                            <span class="en">A drag-and-drop visual HTML editor. Assemble text, buttons and animations with the mouse, then export one self-contained .html file. Ships as a Windows desktop app and an Android app.</span>
-                            <span class="zh">拖拽式可视化 HTML 编辑器。用鼠标把文字、按钮、动效拼起来，导出单个自包含的 .html 文件。提供 Windows 桌面版和 Android 版。</span>
-                        </p>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>Tkinter</span>
-                            <span>Kotlin</span>
-                            <span>WebView</span>
-                        </div>
-                        <div class="links">
-                            <a href="https://github.com/yzxhha/douya-html-studio" target="_blank" rel="noopener">
-                                <span class="en">Source</span>
-                                <span class="zh">源码</span>
-                                →
-                            </a>
-                            <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" rel="noopener">
-                                <span class="en">Download</span>
-                                <span class="zh">下载</span>
-                                →
-                            </a>
+                        <div class="project-body">
+                            <h3><a href="/projects/douya-html-studio/">Douya HTML Studio</a></h3>
+                            <p>
+                                <span class="zh">拖拽式可视化 HTML 编辑器，导出单个自包含文件；提供 Windows 桌面版与 Android 版。</span>
+                                <span class="en">Drag-and-drop visual HTML editor that exports one self-contained file; Windows and Android builds.</span>
+                            </p>
+                            <div class="tags">
+                                <span>Python</span><span>Tkinter</span><span>Kotlin</span><span>WebView</span>
+                            </div>
+                            <div class="links">
+                                <a href="/projects/douya-html-studio/"><span class="zh">详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" rel="noopener"><span class="zh">下载</span><span class="en">Download</span> →</a>
+                            </div>
                         </div>
                     </article>
 
@@ -272,28 +304,19 @@
                             <span class="glyph" aria-hidden="true">📡</span>
                             <span class="ver">v1.0.1</span>
                         </div>
-                        <h3><a href="/projects/douya-sdr-suite/">douya-sdr-suite</a></h3>
-                        <p>
-                            <span class="en">A cross-platform SDR toolkit: 17 modules and 8 decoder families sharing one C DSP core, with Windows and Android builds.</span>
-                            <span class="zh">跨平台 SDR 全功能套件：17 个功能模块、8 类解码器，共享同一套 C DSP 核心，Windows 与 Android 双端。</span>
-                        </p>
-                        <div class="tags">
-                            <span>C</span>
-                            <span>DSP</span>
-                            <span>RTL-SDR</span>
-                            <span>JNI</span>
-                        </div>
-                        <div class="links">
-                            <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank" rel="noopener">
-                                <span class="en">Source</span>
-                                <span class="zh">源码</span>
-                                →
-                            </a>
-                            <a href="https://github.com/yzxhha/douya-sdr-suite/releases" target="_blank" rel="noopener">
-                                <span class="en">Releases</span>
-                                <span class="zh">发布版</span>
-                                →
-                            </a>
+                        <div class="project-body">
+                            <h3><a href="/projects/douya-sdr-suite/">douya-sdr-suite</a></h3>
+                            <p>
+                                <span class="zh">跨平台 SDR 套件：17 个模块、8 类解码器，共享同一套 C DSP 核心。</span>
+                                <span class="en">Cross-platform SDR toolkit: 17 modules and 8 decoders over one shared C DSP core.</span>
+                            </p>
+                            <div class="tags">
+                                <span>C</span><span>DSP</span><span>RTL-SDR</span><span>JNI</span>
+                            </div>
+                            <div class="links">
+                                <a href="/projects/douya-sdr-suite/"><span class="zh">详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank" rel="noopener"><span class="zh">源码</span><span class="en">Source</span> →</a>
+                            </div>
                         </div>
                     </article>
 
@@ -302,45 +325,19 @@
                             <span class="glyph" aria-hidden="true">🗂️</span>
                             <span class="ver">v1.0.0</span>
                         </div>
-                        <h3><a href="/projects/douya-freq-log/">douya-freq-log</a></h3>
-                        <p>
-                            <span class="en">An offline Windows desktop app for logging amateur-radio monitoring sessions — frequency, time, mode and notes in one place.</span>
-                            <span class="zh">离线 Windows 桌面程序，用来记录业余无线电监听：频率、时间、模式和笔记集中在一处。</span>
-                        </p>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>Offline</span>
-                            <span>Windows</span>
-                        </div>
-                        <div class="links">
-                            <a href="https://github.com/yzxhha/douya-freq-log" target="_blank" rel="noopener">
-                                <span class="en">Source</span>
-                                <span class="zh">源码</span>
-                                →
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="card project reveal">
-                        <div class="cover tone-amber">
-                            <span class="glyph" aria-hidden="true">📦</span>
-                        </div>
-                        <h3><a href="/projects/python-packaging-tool/">Python packaging tool</a></h3>
-                        <p>
-                            <span class="en">One-click packaging: turn a Python script into a runnable executable without writing a build script by hand.</span>
-                            <span class="zh">一键打包：把 Python 脚本变成可直接运行的可执行文件，不用手写构建脚本。</span>
-                        </p>
-                        <div class="tags">
-                            <span>Python</span>
-                            <span>PyInstaller</span>
-                            <span>CLI</span>
-                        </div>
-                        <div class="links">
-                            <a href="https://github.com/yzxhha/Fully-automatic-Python-packaging-tool" target="_blank" rel="noopener">
-                                <span class="en">Source</span>
-                                <span class="zh">源码</span>
-                                →
-                            </a>
+                        <div class="project-body">
+                            <h3><a href="/projects/douya-freq-log/">douya-freq-log</a></h3>
+                            <p>
+                                <span class="zh">离线 Windows 桌面程序，记录业余无线电监听：频率、时间、模式与笔记集中在一处。</span>
+                                <span class="en">Offline Windows app for logging radio monitoring sessions — frequency, time, mode and notes in one place.</span>
+                            </p>
+                            <div class="tags">
+                                <span>Python</span><span>Offline</span><span>Windows</span>
+                            </div>
+                            <div class="links">
+                                <a href="/projects/douya-freq-log/"><span class="zh">详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/douya-freq-log" target="_blank" rel="noopener"><span class="zh">源码</span><span class="en">Source</span> →</a>
+                            </div>
                         </div>
                     </article>
 
@@ -349,134 +346,188 @@
                             <span class="glyph" aria-hidden="true">🛰️</span>
                             <span class="ver">v0.2.0</span>
                         </div>
-                        <h3><a href="/projects/esp32-sdr-console/">esp32-sdr-console</a></h3>
-                        <p>
-                            <span class="en">An ESP32-based SDR console experiment: small screen, rotary encoder, BLE link to a host machine.</span>
-                            <span class="zh">基于 ESP32 的 SDR 控制台实验：小屏、旋转编码器，通过 BLE 与主机联动。</span>
-                        </p>
-                        <div class="tags">
-                            <span>ESP32</span>
-                            <span>Embedded</span>
-                            <span>BLE</span>
+                        <div class="project-body">
+                            <h3><a href="/projects/esp32-sdr-console/">esp32-sdr-console</a></h3>
+                            <p>
+                                <span class="zh">基于 ESP32 的 SDR 控制台实验：小屏、旋转编码器，通过 BLE 与主机联动。</span>
+                                <span class="en">An ESP32 SDR console experiment: small screen, rotary encoder, BLE link to a host machine.</span>
+                            </p>
+                            <div class="tags">
+                                <span>ESP32</span><span>Embedded</span><span>BLE</span>
+                            </div>
+                            <div class="links">
+                                <a href="/projects/esp32-sdr-console/"><span class="zh">详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/esp32-sdr-console" target="_blank" rel="noopener"><span class="zh">源码</span><span class="en">Source</span> →</a>
+                            </div>
                         </div>
-                        <div class="links">
-                            <a href="https://github.com/yzxhha/esp32-sdr-console" target="_blank" rel="noopener">
-                                <span class="en">Source</span>
-                                <span class="zh">源码</span>
-                                →
-                            </a>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="cover tone-amber">
+                            <span class="glyph" aria-hidden="true">📦</span>
+                        </div>
+                        <div class="project-body">
+                            <h3><a href="/projects/python-packaging-tool/">Python packaging tool</a></h3>
+                            <p>
+                                <span class="zh">一键打包：把 Python 脚本变成可直接运行的可执行文件，不用手写构建脚本。</span>
+                                <span class="en">One-click packaging: turn a Python script into a runnable executable without writing a build script.</span>
+                            </p>
+                            <div class="tags">
+                                <span>Python</span><span>PyInstaller</span><span>CLI</span>
+                            </div>
+                            <div class="links">
+                                <a href="/projects/python-packaging-tool/"><span class="zh">详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/Fully-automatic-Python-packaging-tool" target="_blank" rel="noopener"><span class="zh">源码</span><span class="en">Source</span> →</a>
+                            </div>
                         </div>
                     </article>
 
                     <article class="card project reveal">
                         <div class="cover tone-ghost">
-                            <span class="glyph" aria-hidden="true">🧩</span>
+                            <span class="glyph" aria-hidden="true">🧠</span>
                         </div>
-                        <h3>
-                            <span class="en">More on GitHub</span>
-                            <span class="zh">更多仓库</span>
-                        </h3>
-                        <p>
-                            <span class="en">Each project has its own page: what it does, how to install it, screenshots and known limits.</span>
-                            <span class="zh">每个项目都有自己的页面：做什么、怎么装、截图和已知限制。</span>
-                        </p>
-                        <div class="links">
-                            <a href="/projects/">
-                                <span class="en">Browse the project pages</span>
-                                <span class="zh">进入项目总览</span>
-                                →
-                            </a>
+                        <div class="project-body">
+                            <h3><a href="/projects/drosophila-brain-cells-ai/">Drosophila Brain Cell AI</a></h3>
+                            <p>
+                                <span class="zh">本地可运行的果蝇脑细胞 AI 模板：CSV 表达矩阵、公开模型或本地权重都能接。</span>
+                                <span class="en">A locally runnable fruit-fly brain-cell AI template: CSV matrices, public models or local weights all plug in.</span>
+                            </p>
+                            <div class="tags">
+                                <span>Python</span><span>AI</span><span>Local</span>
+                            </div>
+                            <div class="links">
+                                <a href="/projects/drosophila-brain-cells-ai/"><span class="zh">详情</span><span class="en">Details</span> →</a>
+                                <a href="https://github.com/yzxhha/drosophila-brain-cells-ai" target="_blank" rel="noopener"><span class="zh">源码</span><span class="en">Source</span> →</a>
+                            </div>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- ===== 技能 ===== -->
-        <section id="skills">
+        <!-- ===== 关于 ===== -->
+        <section class="sec" id="about">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>
-                        <span class="en">Skills</span>
-                        <span class="zh">技能</span>
-                    </h2>
-                    <p>
-                        <span class="en">What I actually use, by layer.</span>
-                        <span class="zh">按层次分一下平时真正在用的东西。</span>
-                    </p>
+                <div class="sec-head">
+                    <span class="sec-no">03</span>
+                    <div class="sec-copy">
+                        <h2><span class="zh">关于我</span><span class="en">About</span></h2>
+                        <p>
+                            <span class="zh">简单介绍一下，以及最近在忙什么。</span>
+                            <span class="en">A short version, and what I'm building right now.</span>
+                        </p>
+                    </div>
                 </div>
 
-                <div class="skill-groups">
+                <div class="about-grid">
+                    <div class="about-main">
+                        <article class="card about-text reveal">
+                            <p>
+                                <span class="zh">你好，我是 yzxhha，一名来自天津的中学生，编程是自学的。比起堆框架，我更喜欢做「下载就能用」的东西：不用装环境、不用连服务器、不用注册账号，双击就运行。</span>
+                                <span class="en">Hi, I'm yzxhha — a middle-school student from Tianjin, China, self-taught. Rather than piling up frameworks, I prefer things that just work: no runtime to install, no server to reach, no account to register — download and double-click.</span>
+                            </p>
+                            <p>
+                                <span class="zh">写代码之外，我折腾 RTL-SDR 和业余无线电（正在备考执照），也做带屏幕和旋钮的 ESP32 小硬件。所有项目都放在 GitHub 上，用 MIT 协议开源。</span>
+                                <span class="en">Outside of code I tinker with RTL-SDR and amateur radio (studying for my licence), and build small ESP32 gadgets with screens and knobs. Everything I ship lives on GitHub under the MIT licence.</span>
+                            </p>
+                        </article>
+
+                        <div class="principles">
+                            <div class="principle reveal">
+                                <b>01</b>
+                                <div>
+                                    <h4><span class="zh">零依赖</span><span class="en">Zero dependencies</span></h4>
+                                    <p><span class="zh">不装运行库、不装包管理器，解压就能跑。</span><span class="en">No package manager, no runtime to install. Unzip and run.</span></p>
+                                </div>
+                            </div>
+                            <div class="principle reveal">
+                                <b>02</b>
+                                <div>
+                                    <h4><span class="zh">离线优先</span><span class="en">Offline first</span></h4>
+                                    <p><span class="zh">拔了网线也能用，不要账号、不上传数据。</span><span class="en">Works with the network cable pulled out. No account, no upload.</span></p>
+                                </div>
+                            </div>
+                            <div class="principle reveal">
+                                <b>03</b>
+                                <div>
+                                    <h4><span class="zh">小而可读</span><span class="en">Small and readable</span></h4>
+                                    <p><span class="zh">一个下午能读完的代码，不需要构建系统。</span><span class="en">Code you can read in one sitting, without a build system.</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="card now-card reveal">
+                        <h3><span class="zh">最近在做</span><span class="en">Now</span></h3>
+                        <ul class="now-list">
+                            <li>
+                                <span class="zh">扩充豆芽SDR套件的功能模块，双端打包发布。</span>
+                                <span class="en">Expanding modules in the SDR suite and packaging both desktop and Android builds.</span>
+                            </li>
+                            <li>
+                                <span class="zh">ESP32 掌上终端：TFT 屏、旋钮交互与 BLE 调试。</span>
+                                <span class="en">An ESP32 handheld terminal: TFT screen, rotary knob, BLE debugging.</span>
+                            </li>
+                            <li>
+                                <span class="zh">豆芽HTML编辑器的英文版与英文文档。</span>
+                                <span class="en">The English edition and English docs for Douya HTML Studio.</span>
+                            </li>
+                            <li>
+                                <span class="zh">把站点从 GitHub Pages 迁到 Cloudflare Pages，并换上自己的域名。</span>
+                                <span class="en">Moving this site to Cloudflare Pages on its own domain.</span>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 技能 ===== -->
+        <section class="sec" id="skills">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="sec-no">04</span>
+                    <div class="sec-copy">
+                        <h2><span class="zh">技能</span><span class="en">Skills</span></h2>
+                        <p>
+                            <span class="zh">按层次分一下平时真正在用的东西。</span>
+                            <span class="en">What I actually use, by layer.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="skills-grid">
                     <div class="card skill-group reveal">
-                        <h3>
-                            <span class="en">Languages</span>
-                            <span class="zh">语言</span>
-                            <em>Languages</em>
-                        </h3>
+                        <h3><span class="zh">语言</span><span class="en">Languages</span></h3>
                         <div class="chips">
-                            <span class="chip">Python</span>
-                            <span class="chip">Kotlin</span>
-                            <span class="chip">C</span>
-                            <span class="chip">HTML</span>
-                            <span class="chip">CSS</span>
-                            <span class="chip">JavaScript</span>
+                            <span class="chip">Python</span><span class="chip">Kotlin</span><span class="chip">C</span>
+                            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
                         </div>
                     </div>
 
                     <div class="card skill-group reveal">
-                        <h3>
-                            <span class="en">Frameworks &amp; tooling</span>
-                            <span class="zh">框架与工具</span>
-                            <em>Frameworks</em>
-                        </h3>
+                        <h3><span class="zh">框架与工具</span><span class="en">Frameworks &amp; tooling</span></h3>
                         <div class="chips">
-                            <span class="chip">Tkinter</span>
-                            <span class="chip">Jetpack Compose</span>
-                            <span class="chip">JNI</span>
-                            <span class="chip">WebView</span>
-                            <span class="chip">PyInstaller</span>
-                            <span class="chip">Git</span>
+                            <span class="chip">Tkinter</span><span class="chip">Jetpack Compose</span><span class="chip">JNI</span>
+                            <span class="chip">WebView</span><span class="chip">PyInstaller</span><span class="chip">Git</span>
                         </div>
                     </div>
 
                     <div class="card skill-group reveal">
-                        <h3>
-                            <span class="en">Hardware</span>
-                            <span class="zh">硬件</span>
-                            <em>Hardware</em>
-                        </h3>
+                        <h3><span class="zh">硬件</span><span class="en">Hardware</span></h3>
                         <div class="chips">
-                            <span class="chip">RTL-SDR</span>
-                            <span class="chip">ESP32-S3</span>
-                            <span class="chip">ST7789 TFT</span>
-                            <span class="chip">EC11</span>
-                            <span class="chip">BLE</span>
+                            <span class="chip">RTL-SDR</span><span class="chip">ESP32-S3</span><span class="chip">ST7789 TFT</span>
+                            <span class="chip">EC11</span><span class="chip">BLE</span>
                         </div>
                     </div>
 
                     <div class="card skill-group reveal">
-                        <h3>
-                            <span class="en">Focus</span>
-                            <span class="zh">方向</span>
-                            <em>Focus</em>
-                        </h3>
+                        <h3><span class="zh">方向</span><span class="en">Focus</span></h3>
                         <div class="chips">
-                            <span class="chip">
-                                <span class="en">Visual editors</span>
-                                <span class="zh">可视化编辑器</span>
-                            </span>
-                            <span class="chip">
-                                <span class="en">DSP</span>
-                                <span class="zh">数字信号处理</span>
-                            </span>
-                            <span class="chip">
-                                <span class="en">Offline tools</span>
-                                <span class="zh">离线工具</span>
-                            </span>
-                            <span class="chip">
-                                <span class="en">Amateur radio</span>
-                                <span class="zh">业余无线电</span>
-                            </span>
+                            <span class="chip"><span class="zh">可视化编辑器</span><span class="en">Visual editors</span></span>
+                            <span class="chip"><span class="zh">数字信号处理</span><span class="en">DSP</span></span>
+                            <span class="chip"><span class="zh">离线工具</span><span class="en">Offline tools</span></span>
+                            <span class="chip"><span class="zh">业余无线电</span><span class="en">Amateur radio</span></span>
                         </div>
                     </div>
                 </div>
@@ -484,69 +535,77 @@
         </section>
 
         <!-- ===== 记录 ===== -->
-        <section id="log">
+        <section class="sec" id="log">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>
-                        <span class="en">Log</span>
-                        <span class="zh">更新记录</span>
-                    </h2>
-                    <p>
-                        <span class="en">What changed recently. Small steps, written down.</span>
-                        <span class="zh">最近动了哪些东西，一步一步记下来。</span>
-                    </p>
+                <div class="sec-head">
+                    <span class="sec-no">05</span>
+                    <div class="sec-copy">
+                        <h2><span class="zh">更新记录</span><span class="en">Log</span></h2>
+                        <p>
+                            <span class="zh">最近动了哪些东西，一步一步记下来。</span>
+                            <span class="en">What changed recently. Small steps, written down.</span>
+                        </p>
+                    </div>
                 </div>
 
                 <ol class="timeline">
                     <li class="reveal">
                         <time>2027-01</time>
                         <div>
-                            <h4>
-                                <span class="en">This site, rebuilt</span>
-                                <span class="zh">本站整体重做</span>
-                            </h4>
+                            <h4><span class="zh">新版面 + 新域名</span><span class="en">New layout, new domain</span></h4>
                             <p>
-                                <span class="en">Styles and scripts split into their own files, bilingual copy, project cards with covers, a custom 404 page and a changelog — still zero dependencies, still one push to deploy.</span>
-                                <span class="zh">样式与脚本拆成独立文件，补上中英双语、带封面的项目卡片、自定义 404 页和这个更新记录 —— 依旧零依赖、一次 push 就上线。</span>
+                                <span class="zh">全站重排：首屏改成两栏，项目分「精选 / 全部」两层，新增数据条、常见问题与三栏页脚；站点迁到 Cloudflare Pages，启用 yzxhha.dpdns.org 与 HTTPS。</span>
+                                <span class="en">Full re-layout: a two-column hero, projects split into featured and all, plus a stats strip, a FAQ and a three-column footer; the site moved to Cloudflare Pages on yzxhha.dpdns.org with HTTPS.</span>
                             </p>
                         </div>
                     </li>
                     <li class="reveal">
                         <time>2026-12</time>
                         <div>
-                            <h4>
-                                <span class="en">Douya HTML Studio v3.0.0</span>
-                                <span class="zh">豆芽HTML编辑器 v3.0.0</span>
-                            </h4>
+                            <h4><span class="zh">豆芽HTML编辑器 v5.0.0</span><span class="en">Douya HTML Studio v5.0.0</span></h4>
                             <p>
-                                <span class="en">English build alongside the Chinese one, bilingual README, English screenshots; Windows EXE and Android APK both published.</span>
-                                <span class="zh">中文版之外增加英文版，README 双语，截图出英文版；Windows EXE 与 Android APK 均已发布。</span>
+                                <span class="zh">中文版之外增加英文版，README 双语、截图出英文版；Windows 安装程序与 Android APK 都已发布。</span>
+                                <span class="en">An English edition beside the Chinese one, a bilingual README and English screenshots; the Windows setup and the Android APK are both published.</span>
                             </p>
                         </div>
                     </li>
                     <li class="reveal">
                         <time>2026-12</time>
                         <div>
-                            <h4>
-                                <span class="en">douya-sdr-suite v2.0.0</span>
-                                <span class="zh">豆芽SDR套件 v2.0.0</span>
-                            </h4>
+                            <h4><span class="zh">豆芽SDR套件双端发布</span><span class="en">The SDR suite ships on both platforms</span></h4>
                             <p>
-                                <span class="en">17 functional modules over one shared C DSP core; desktop built with Python/Tkinter, Android with Kotlin + Compose + JNI.</span>
                                 <span class="zh">17 个功能模块共用一套 C DSP 核心；桌面端 Python/Tkinter，安卓端 Kotlin + Compose + JNI。</span>
+                                <span class="en">17 modules over one shared C DSP core; Python/Tkinter on desktop, Kotlin + Compose + JNI on Android.</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <time>2026-12</time>
+                        <div>
+                            <h4><span class="zh">守听日志与 ESP32 控制台</span><span class="en">Frequency log and an ESP32 console</span></h4>
+                            <p>
+                                <span class="zh">一个离线记录监听频率的 Windows 小工具，一个带小屏和旋钮的 ESP32 SDR 控制台实验。</span>
+                                <span class="en">A small offline Windows tool for logging monitored frequencies, and an ESP32 SDR console experiment with a tiny screen and a knob.</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <time>2026-12</time>
+                        <div>
+                            <h4><span class="zh">果蝇脑细胞 AI 模板</span><span class="en">A fruit-fly brain-cell AI template</span></h4>
+                            <p>
+                                <span class="zh">本地可跑的推理模板，CSV 表达矩阵、公开模型或本地权重都能接，仓库不带大模型权重。</span>
+                                <span class="en">A locally runnable inference template for CSV matrices, public models or local weights — no bundled weights, so a clone stays small.</span>
                             </p>
                         </div>
                     </li>
                     <li class="reveal">
                         <time>2026-09</time>
                         <div>
-                            <h4>
-                                <span class="en">First repos, first releases</span>
-                                <span class="zh">第一批仓库与发布</span>
-                            </h4>
+                            <h4><span class="zh">第一批仓库与发布</span><span class="en">First repos, first releases</span></h4>
                             <p>
-                                <span class="en">Started putting the tools I use myself on GitHub, one repository at a time.</span>
                                 <span class="zh">开始把自己在用的工具一个个放到 GitHub 上，一个仓库接一个仓库。</span>
+                                <span class="en">Started putting the tools I use myself on GitHub, one repository at a time.</span>
                             </p>
                         </div>
                     </li>
@@ -554,28 +613,72 @@
             </div>
         </section>
 
-        <!-- ===== 联系 ===== -->
-        <section id="contact">
+        <!-- ===== 常见问题 ===== -->
+        <section class="sec" id="faq">
             <div class="wrap">
-                <div class="section-head">
-                    <h2>
-                        <span class="en">Contact</span>
-                        <span class="zh">联系方式</span>
-                    </h2>
-                    <p>
-                        <span class="en">Email is the most reliable way to reach me.</span>
-                        <span class="zh">邮件是最稳妥的联系方式。</span>
-                    </p>
+                <div class="sec-head">
+                    <span class="sec-no">06</span>
+                    <div class="sec-copy">
+                        <h2><span class="zh">常见问题</span><span class="en">FAQ</span></h2>
+                        <p>
+                            <span class="zh">下载之前常被问到的几件事。</span>
+                            <span class="en">The few things people ask before downloading.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq">
+                    <details open>
+                        <summary><span class="zh">可以免费用、能商用吗？</span><span class="en">Is it free? Can I use it commercially?</span></summary>
+                        <p>
+                            <span class="zh">可以。所有项目都是 MIT 协议：随便用、随便改、能商用，保留版权声明就行。</span>
+                            <span class="en">Yes. Everything is MIT: use it, change it, ship it commercially — just keep the copyright notice.</span>
+                        </p>
+                    </details>
+                    <details>
+                        <summary><span class="zh">需要联网才能用吗？</span><span class="en">Does it need an internet connection?</span></summary>
+                        <p>
+                            <span class="zh">不需要。工具本身离线运行，不登录、不上传数据；只有下载安装包和查看更新时才会联网。</span>
+                            <span class="en">No. The tools run offline with no login and no data upload; you only go online to download or check for updates.</span>
+                        </p>
+                    </details>
+                    <details>
+                        <summary><span class="zh">支持哪些系统？</span><span class="en">Which systems are supported?</span></summary>
+                        <p>
+                            <span class="zh">豆芽HTML编辑器：Windows 10/11 与 Android 7.0+；豆芽SDR套件：Windows 与 Android；Python 工具在 Windows 上测试，其他平台一般也能跑。</span>
+                            <span class="en">Douya HTML Studio: Windows 10/11 and Android 7.0+. The SDR suite: Windows and Android. The Python tools are tested on Windows and usually run elsewhere too.</span>
+                        </p>
+                    </details>
+                    <details>
+                        <summary><span class="zh">发现 bug 或有新想法，怎么提？</span><span class="en">Found a bug, or want a feature?</span></summary>
+                        <p>
+                            <span class="zh">到对应仓库提 issue 就行，写清系统版本和复现步骤，我看到会回。</span>
+                            <span class="en">Open an issue on the matching repo with your OS version and the steps to reproduce; I read all of them.</span>
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 联系 ===== -->
+        <section class="sec" id="contact">
+            <div class="wrap">
+                <div class="sec-head">
+                    <span class="sec-no">07</span>
+                    <div class="sec-copy">
+                        <h2><span class="zh">联系方式</span><span class="en">Contact</span></h2>
+                        <p>
+                            <span class="zh">邮件是最稳妥的联系方式。</span>
+                            <span class="en">Email is the most reliable way to reach me.</span>
+                        </p>
+                    </div>
                 </div>
 
                 <div class="contact-grid">
                     <a class="contact-item reveal" href="mailto:wangminghan8888@outlook.com">
                         <span class="icon" aria-hidden="true">📧</span>
                         <span class="meta">
-                            <span class="label">
-                                <span class="en">Email</span>
-                                <span class="zh">邮箱</span>
-                            </span>
+                            <span class="label"><span class="zh">邮箱</span><span class="en">Email</span></span>
                             <span class="handle">wangminghan8888@outlook.com</span>
                         </span>
                     </a>
@@ -591,10 +694,7 @@
                     <div class="contact-item reveal">
                         <span class="icon" aria-hidden="true">🎵</span>
                         <span class="meta">
-                            <span class="label">
-                                <span class="en">Douyin</span>
-                                <span class="zh">抖音</span>
-                            </span>
+                            <span class="label"><span class="zh">抖音</span><span class="en">Douyin</span></span>
                             <span class="handle">一只小晗晗a</span>
                         </span>
                     </div>
@@ -602,10 +702,7 @@
                     <a class="contact-item reveal" href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener">
                         <span class="icon" aria-hidden="true">📺</span>
                         <span class="meta">
-                            <span class="label">
-                                <span class="en">Bilibili</span>
-                                <span class="zh">哔哩哔哩</span>
-                            </span>
+                            <span class="label"><span class="zh">哔哩哔哩</span><span class="en">Bilibili</span></span>
                             <span class="handle">一只小晗晗啊</span>
                         </span>
                     </a>
@@ -617,28 +714,64 @@
     <!-- ===== 页脚 ===== -->
     <footer class="site-footer">
         <div class="wrap">
-            <p>
-                &copy; <span data-year>2027</span> yzxhha
-                <span class="sep">·</span>
-                <span class="en">Built with zero dependencies, hosted on GitHub Pages</span>
-                <span class="zh">零依赖构建 · 托管于 GitHub Pages</span>
-            </p>
-            <p class="footer-links">
-                <a href="https://github.com/yzxhha/yzxhha.github.io" target="_blank" rel="noopener">
-                    <span class="en">View source</span>
-                    <span class="zh">查看本站源码</span>
-                </a>
-                <span class="sep">·</span>
-                <a href="#top">
-                    <span class="en">Back to top</span>
-                    <span class="zh">回到顶部</span>
-                </a>
-            </p>
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span><span class="brand-name">yzxhha</span></a>
+                    <p>
+                        <span class="zh">零依赖 · 离线优先 · 全部 MIT</span>
+                        <span class="en">Zero dependencies · offline first · all MIT</span>
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4><span class="zh">站点</span><span class="en">Site</span></h4>
+                    <ul>
+                        <li><a href="#projects"><span class="zh">项目</span><span class="en">Projects</span></a></li>
+                        <li><a href="#about"><span class="zh">关于</span><span class="en">About</span></a></li>
+                        <li><a href="#log"><span class="zh">更新记录</span><span class="en">Log</span></a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4><span class="zh">项目</span><span class="en">Projects</span></h4>
+                    <ul>
+                        <li><a href="/projects/douya-html-studio/">Douya HTML Studio</a></li>
+                        <li><a href="/projects/douya-sdr-suite/">douya-sdr-suite</a></li>
+                        <li><a href="/projects/">← <span class="zh">全部项目</span><span class="en">All projects</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4><span class="zh">联系</span><span class="en">Contact</span></h4>
+                    <ul>
+                        <li><a href="mailto:wangminghan8888@outlook.com"><span class="zh">邮箱</span><span class="en">Email</span></a></li>
+                        <li><a href="https://github.com/yzxhha" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener">Bilibili</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span data-year>2027</span> yzxhha
+                    <span class="sep">·</span>
+                    <span class="zh">零依赖构建 · 托管于 Cloudflare Pages</span>
+                    <span class="en">Zero-dependency build · hosted on Cloudflare Pages</span>
+                </p>
+                <p class="footer-links">
+                    <a href="https://github.com/yzxhha/yzxhha.github.io" target="_blank" rel="noopener">
+                        <span class="zh">本站源码</span><span class="en">View source</span>
+                    </a>
+                    <span class="sep">·</span>
+                    <a href="#top"><span class="zh">回到顶部</span><span class="en">Back to top</span></a>
+                </p>
+            </div>
         </div>
     </footer>
 
     <button class="to-top" id="toTop" type="button" aria-label="回到顶部 / Back to top">↑</button>
 
-    <script src="assets/app.js?v=5" defer></script>
+    <script src="assets/app.js?v=6" defer></script>
 </body>
 </html>
