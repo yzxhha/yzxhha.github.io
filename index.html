@@ -86,7 +86,7 @@
         }
         
         /* Contact */
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
         .contact-item {
             background: var(--card);
             border: 1px solid var(--border);
@@ -100,10 +100,10 @@
             transition: border-color 0.2s;
         }
         .contact-item:hover { border-color: var(--accent); color: var(--accent); }
-        .contact-item .icon { font-size: 1.3em; }
+        .contact-item .icon { font-size: 1.3em; flex: none; }
         .contact-item .meta { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
         .contact-item .label { font-size: 0.9em; }
-        .contact-item .handle { font-size: 0.75em; color: #8b949e; word-break: break-all; }
+        .contact-item .handle { font-size: 0.74em; color: #8b949e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .contact-item:hover .handle { color: var(--accent); opacity: 0.85; }
         
         /* Footer */
