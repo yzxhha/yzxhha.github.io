@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="Drosophila Brain Cell AI · 果蝇脑细胞 AI" data-title-en="Drosophila Brain Cell AI">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drosophila Brain Cell AI · 果蝇脑细胞 AI</title>
+
+    <meta name="description" content="本地可运行的果蝇脑细胞 AI 模板：CSV 表达矩阵、公开模型或本地权重，都能接。">
+    <meta name="author" content="yzxhha">
+    <meta name="theme-color" content="#0a0e14">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://yzxhha.github.io/projects/drosophila-brain-cells-ai/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="yzxhha">
+    <meta property="og:title" content="Drosophila Brain Cell AI · 果蝇脑细胞 AI">
+    <meta property="og:description" content="本地可运行的果蝇脑细胞 AI 模板：CSV 表达矩阵、公开模型或本地权重，都能接。">
+    <meta property="og:url" content="https://yzxhha.github.io/projects/drosophila-brain-cells-ai/">
+    <meta property="og:image" content="https://yzxhha.github.io/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/style.css?v=4">
+    <link rel="stylesheet" href="/projects/assets/projects.css?v=1">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="/">
+                <span class="dot" aria-hidden="true"></span>
+                <span>yzxhha</span>
+            </a>
+
+            <nav class="nav p-nav" aria-label="导航">
+                <a href="/projects/"><span class="en">Projects</span><span class="zh">项目</span></a>
+                <a href="/#about"><span class="en">About</span><span class="zh">关于</span></a>
+                <a href="/#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+            </nav>
+
+            <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN</button>
+        </div>
+    </header>
+    <main>
+        <section class="p-hero">
+            <div class="wrap">
+                <a class="crumb" href="/projects/">← <span class="en">All projects</span><span class="zh">全部项目</span></a>
+
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <h1><span class="ico" aria-hidden="true">🧠</span>Drosophila Brain Cell AI</h1>
+                        <p class="p-tagline"><span><span class="en">A locally runnable Drosophila brain-cell AI template: CSV expression matrices, public models or local weights all plug in.</span><span class="zh">本地可运行的果蝇脑细胞 AI 模板：CSV 表达矩阵、公开模型或本地权重，都能接。</span></span></p>
+                        <div class="badges">
+                            <span class="badge is-muted"><span class="en">unreleased</span><span class="zh">未发布版本</span></span>
+                            <span class="badge ">MIT</span>
+                            <span class="badge "><span class="en">Windows / macOS / Linux (local)</span><span class="zh">Windows / macOS / Linux（本地运行）</span></span>
+                            <span class="badge "><span class="en">Chinese</span><span class="zh">中文</span></span>
+                        </div>
+                        <div class="hero-actions">
+                            <a class="btn" href="https://github.com/yzxhha/drosophila-brain-cells-ai" target="_blank" rel="noopener"><span class="en">Source on GitHub</span><span class="zh">GitHub 源码</span></a>
+                        </div>
+                    </div>
+
+                    <div class="hero-cover"><div class="cover-art tone-ghost">
+        <span class="big" aria-hidden="true">🧠</span>
+        <span class="cap">Drosophila Brain Cell AI</span>
+    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap p-body">
+            <article class="p-main">
+                <h2><span class="en">Overview</span><span class="zh">概览</span></h2>
+        <p><span class="en">A pluggable open-source template: wire public Drosophila cell data to public model interfaces and run the pipeline on your own machine, then swap models or data as you go. No model weights are bundled, so a clone stays small.</span><span class="zh">一个可插拔的开源模板：用公开的果蝇脑细胞数据与公开模型接口，在自己电脑上搭一条推理流程，跑通之后按需替换模型或数据。仓库不附带大模型权重，所以克隆下来不会几百兆。</span></p>
+        <p><span class="en">The default demo models cell markers by rule to exercise the whole path and runs right after install; swap in real expression matrices, a Hugging Face model or local .pt/.pkl/.onnx weights by changing the loader in app.py.</span><span class="zh">默认 demo 用细胞 marker 的规则建模演示整条链路，装完就能运行；换成真实的表达矩阵、Hugging Face 公开模型或本地 .pt/.pkl/.onnx 权重，只改 app.py 里的加载逻辑。</span></p>
+
+                <h2><span class="en">Highlights</span><span class="zh">亮点</span></h2>
+                <ul class="feat">
+            <li><span class="en">Runs locally: no server, and the demo works right after installing requirements</span><span class="zh">本地可运行：不依赖服务器，装完依赖就能跑 demo</span></li>
+            <li><span class="en">CSV matrices: feed your own single-cell expression data</span><span class="zh">CSV 表达矩阵：直接喂自己的单细胞表达数据</span></li>
+            <li><span class="en">Pluggable models: Hugging Face repos or local .pt/.pkl/.onnx weights</span><span class="zh">可插拔模型：Hugging Face 公开模型、本地 .pt/.pkl/.onnx 权重都能接</span></li>
+            <li><span class="en">Readable output: cell-type predictions, per-sample confidence and the model source</span><span class="zh">输出可读：细胞类型预测、每个样本的置信度、模型来源说明</span></li>
+            <li><span class="en">Made to extend: a starting point for research prototypes, teaching demos and data analysis</span><span class="zh">适合二次开发：科研原型、教学演示、数据分析都能拿它起步</span></li>
+                </ul>
+
+                
+                
+                
+        <h2><span class="en">How to start</span><span class="zh">怎么开始</span></h2>
+        <ol class="steps">
+            <li><span class="en">Create a virtual environment and install requirements.</span><span class="zh">建虚拟环境并装依赖。</span></li>
+            <li><span class="en">Run the default demo to confirm the pipeline works.</span><span class="zh">跑默认 demo 确认链路通。</span></li>
+            <li><span class="en">Point it at your own data or model: --input for CSV, --hf-repo for a public model, --model-path for local weights.</span><span class="zh">换成自己的数据或模型：--input 指 CSV，--hf-repo 指公开模型，--model-path 指本地权重。</span></li>
+        </ol>
+
+                <pre class="code-block"><code>python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+python app.py --demo                     <span class="c"># 默认演示</span>
+python app.py --input data/example_cell_expression.csv
+python app.py --hf-repo your-org/your-drosophila-model</code></pre>
+
+                
+        <h2><span class="en">Known limits</span><span class="zh">已知限制</span></h2>
+        <ul class="feat">
+            <li><span class="en">No large model weights are bundled; bring your own or pull a public one.</span><span class="zh">仓库不含大型模型权重，需要自己准备或从公开仓库拉取。</span></li>
+            <li><span class="en">The default demo is rule-based and meant to show the pipeline, not to be a trained research classifier.</span><span class="zh">默认 demo 是规则建模演示，不是训练好的科研级分类器。</span></li>
+            <li><span class="en">Third-party data and models keep their own licenses.</span><span class="zh">使用第三方数据或模型时，要遵守它们各自的许可。</span></li>
+        </ul>
+            </article>
+
+            <aside class="p-side">
+                <div class="card">
+                    <h3><span class="en">Details</span><span class="zh">项目信息</span></h3>
+                    <dl class="meta-list">
+                <div><dt><span class="en">Version</span><span class="zh">版本</span></dt><dd><span class="en">—</span><span class="zh">—</span></dd></div>
+                <div><dt><span class="en">License</span><span class="zh">许可</span></dt><dd><span class="en">MIT</span><span class="zh">MIT</span></dd></div>
+                <div><dt><span class="en">Platform</span><span class="zh">平台</span></dt><dd><span class="en">Windows / macOS / Linux (local)</span><span class="zh">Windows / macOS / Linux（本地运行）</span></dd></div>
+                <div><dt><span class="en">Interface</span><span class="zh">界面语言</span></dt><dd><span class="en">Chinese</span><span class="zh">中文</span></dd></div>
+                <div><dt><span class="en">Updated</span><span class="zh">最近更新</span></dt><dd><span class="en">2026-12-02</span><span class="zh">2026-12-02</span></dd></div>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <h3><span class="en">Other projects</span><span class="zh">其他项目</span></h3>
+                    <ul class="other-list">
+            <li><a href="/projects/douya-html-studio/"><span><span class="en">Douya HTML Studio</span><span class="zh">豆芽HTML编辑器</span></span><span class="v">v5.0.0</span></a></li>
+            <li><a href="/projects/douya-sdr-suite/"><span><span class="en">douya-sdr-suite</span><span class="zh">豆芽SDR套件</span></span><span class="v">v1.0.1</span></a></li>
+            <li><a href="/projects/esp32-sdr-console/"><span><span class="en">ESP32 SDR Console</span><span class="zh">ESP32 调谐控制台</span></span><span class="v">v0.2.0</span></a></li>
+            <li><a href="/projects/douya-freq-log/"><span><span class="en">Douya Frequency Log</span><span class="zh">豆芽守听日志</span></span><span class="v">v1.0.0</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <p>
+                        <span class="en">Everything here is open source. Found a bug or want a feature? Open an issue on GitHub.</span>
+                        <span class="zh">这里的项目全部开源。发现 bug 或想要新功能，去 GitHub 提 issue 就行。</span>
+                    </p>
+                    <p style="margin-top:8px">
+                        <a href="https://github.com/yzxhha/drosophila-brain-cells-ai/issues" target="_blank" rel="noopener">
+                            <span class="en">Open an issue →</span>
+                            <span class="zh">提一个 issue →</span>
+                        </a>
+                    </p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>
+                &copy; 2026 yzxhha
+                <span class="sep">·</span>
+                <span class="en">Built with zero dependencies, hosted on GitHub Pages</span>
+                <span class="zh">零依赖构建 · 托管于 GitHub Pages</span>
+            </p>
+            <p class="footer-links">
+                <a href="/">yzxhha.github.io</a>
+                <span class="sep">·</span>
+                <a href="/projects/">项目总览</a>
+                <span class="sep">·</span>
+                <a href="https://github.com/yzxhha/yzxhha.github.io">本站源码</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="/projects/assets/projects.js?v=1" defer></script>
+</body>
+</html>

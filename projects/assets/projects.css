@@ -1,0 +1,626 @@
+/* ============================================================
+   yzxhha.github.io/projects — 项目子站样式
+   依赖 assets/style.css 的设计变量与基础组件
+   ============================================================ */
+
+/* ---------- 1. 子站顶栏与面包屑 ---------- */
+.p-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    padding: 4px 0;
+}
+
+.crumb:hover {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* ---------- 2. 详情页首屏 ---------- */
+.p-hero {
+    padding: 34px 0 10px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.hero-copy h1 {
+    font-size: clamp(1.55rem, 3vw, 2.02rem);
+    line-height: 1.25;
+    color: var(--text-bright);
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.hero-copy h1 .ico {
+    font-size: 1.5rem;
+    line-height: 1.35;
+}
+
+.p-tagline {
+    margin-top: 12px;
+    font-size: 0.98rem;
+    color: var(--text-dim);
+    max-width: 540px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.4px;
+    color: var(--text);
+    background: #16202b;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+    white-space: nowrap;
+}
+
+.badge.is-version {
+    color: var(--green);
+    border-color: rgba(63, 185, 80, 0.32);
+    background: rgba(63, 185, 80, 0.08);
+}
+
+.badge.is-muted {
+    color: var(--text-dim);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* 封面：有截图用图，没有就用渐变 + 图标 */
+.hero-cover {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--card);
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+
+.hero-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 13px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+}
+
+.cover-art {
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    padding: 30px;
+    text-align: center;
+}
+
+.cover-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(0deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 26px 26px;
+    z-index: -1;
+}
+
+.cover-art .big {
+    font-size: 3rem;
+    line-height: 1;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+.cover-art .cap {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.72);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ---------- 3. 正文两栏 ---------- */
+.p-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 34px;
+    padding: 30px 0 60px;
+    align-items: start;
+}
+
+.p-main {
+    min-width: 0;
+}
+
+.p-main h2 {
+    font-size: 1.15rem;
+    color: var(--text-bright);
+    letter-spacing: 0.3px;
+    margin: 34px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.p-main h2:first-of-type {
+    margin-top: 0;
+}
+
+.p-main h2::before {
+    content: "";
+    width: 3px;
+    height: 17px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--purple));
+}
+
+.p-main p {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+.p-main p + p {
+    margin-top: 10px;
+}
+
+.p-main strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* 亮点列表 */
+.feat {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.feat li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+}
+
+.feat li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--green);
+    font-weight: 700;
+}
+
+.feat li b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* 步骤 */
+.steps {
+    counter-reset: step;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 34px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(74, 168, 255, 0.28);
+    border-radius: 50%;
+}
+
+.steps li b {
+    color: var(--text);
+}
+
+/* 代码块 */
+.code-block {
+    margin: 6px 0 0;
+    background: #0a1119;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: #b6c8dc;
+    -webkit-overflow-scrolling: touch;
+}
+
+.code-block .c {
+    color: #5f7286;
+}
+
+.code-block .k {
+    color: #7bc7ff;
+}
+
+/* 截图 */
+.shots {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.shots figure {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0b131c;
+}
+
+.shots img {
+    width: 100%;
+    display: block;
+}
+
+.shots figcaption {
+    padding: 8px 12px;
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+}
+
+.shots .wide {
+    grid-column: 1 / -1;
+}
+
+.shots .phone {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.shots .phone img {
+    max-height: 520px;
+    width: auto;
+}
+
+.shots .phone figcaption {
+    width: 100%;
+    text-align: center;
+}
+
+/* 封面配色（与主页项目卡同一套） */
+.tone-blue {
+    background: linear-gradient(135deg, #16304d, #1d4e89);
+}
+
+.tone-purple {
+    background: linear-gradient(135deg, #2b1a4a, #5a2fa8);
+}
+
+.tone-teal {
+    background: linear-gradient(135deg, #10333a, #17605c);
+}
+
+.tone-amber {
+    background: linear-gradient(135deg, #3a2a12, #7a4a17);
+}
+
+.tone-slate {
+    background: linear-gradient(135deg, #1b2530, #2f4256);
+}
+
+.tone-ghost {
+    background: linear-gradient(135deg, #141c26, #1b2734);
+}
+
+/* ---------- 4. 侧栏 ---------- */
+.p-side {
+    position: sticky;
+    top: 84px;
+    display: grid;
+    gap: 14px;
+}
+
+.p-side .card h3 {
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.meta-list {
+    display: grid;
+    gap: 10px;
+    font-size: 0.84rem;
+}
+
+.meta-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+}
+
+.meta-list dt {
+    color: var(--text-dim);
+    flex: none;
+}
+
+.meta-list dd {
+    color: var(--text);
+    text-align: right;
+    word-break: break-all;
+}
+
+.p-side .card p {
+    font-size: 0.82rem;
+}
+
+.other-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+}
+
+.other-list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.84rem;
+    color: var(--text);
+    background: #101821;
+}
+
+.other-list a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    opacity: 1;
+}
+
+.other-list .v {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+}
+
+/* ---------- 5. 项目总览 ---------- */
+.overview-hero {
+    padding: 44px 0 6px;
+}
+
+.overview-hero h1 {
+    font-size: 2.2rem;
+    color: var(--text-bright);
+    letter-spacing: 0.4px;
+}
+
+.overview-hero h1 span {
+    color: var(--accent);
+}
+
+.overview-hero .lead {
+    margin-top: 12px;
+    max-width: 640px;
+    color: var(--text-dim);
+    font-size: 0.96rem;
+}
+
+.overview-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.overview-stats .stat {
+    min-width: 108px;
+    padding: 12px 16px;
+}
+
+.overview-stats .stat b {
+    font-size: 1.1rem;
+}
+
+.p-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 26px 0 70px;
+}
+
+.p-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.p-card:hover {
+    border-color: var(--border-strong);
+    background: var(--card-hover);
+    transform: translateY(-3px);
+}
+
+.p-card .p-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.p-card .p-card-top .mini {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.p-card h2 {
+    font-size: 1.02rem;
+    color: var(--text-bright);
+    line-height: 1.35;
+}
+
+.p-card h2 a {
+    color: inherit;
+}
+
+.p-card h2 a:hover {
+    color: var(--accent);
+    opacity: 1;
+}
+
+.p-card .p-desc {
+    font-size: 0.86rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+    flex: 1;
+}
+
+.p-card .p-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.8rem;
+}
+
+.p-card .p-foot a {
+    color: var(--green);
+}
+
+.p-card .p-foot .v {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+}
+
+/* 引言块 */
+.note {
+    border-left: 3px solid var(--accent);
+    background: rgba(74, 168, 255, 0.07);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 0.86rem;
+    color: var(--text-dim);
+}
+
+.note b {
+    color: var(--text);
+}
+
+/* ---------- 6. 响应式 ---------- */
+@media (max-width: 680px) {
+    .overview-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .overview-stats .stat {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-grid,
+    .p-body {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-cover {
+        order: -1;
+    }
+
+    .p-side {
+        position: static;
+    }
+
+    .p-grid,
+    .shots {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy h1 {
+        font-size: 1.7rem;
+    }
+
+    .overview-hero h1 {
+        font-size: 1.8rem;
+    }
+}
+
+html {
+    scroll-padding-top: 80px;
+}

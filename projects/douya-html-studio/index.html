@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="Douya HTML Studio · 豆芽HTML编辑器" data-title-en="Douya HTML Studio">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Douya HTML Studio · 豆芽HTML编辑器</title>
+
+    <meta name="description" content="拖拽式可视化 HTML 网页编辑器：把模块拖到画布上，点一下就改字，导出一个自包含的 .html 文件。">
+    <meta name="author" content="yzxhha">
+    <meta name="theme-color" content="#0a0e14">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://yzxhha.github.io/projects/douya-html-studio/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="yzxhha">
+    <meta property="og:title" content="Douya HTML Studio · 豆芽HTML编辑器">
+    <meta property="og:description" content="拖拽式可视化 HTML 网页编辑器：把模块拖到画布上，点一下就改字，导出一个自包含的 .html 文件。">
+    <meta property="og:url" content="https://yzxhha.github.io/projects/douya-html-studio/">
+    <meta property="og:image" content="https://yzxhha.github.io/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="/assets/style.css?v=4">
+    <link rel="stylesheet" href="/projects/assets/projects.css?v=1">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="/">
+                <span class="dot" aria-hidden="true"></span>
+                <span>yzxhha</span>
+            </a>
+
+            <nav class="nav p-nav" aria-label="导航">
+                <a href="/projects/"><span class="en">Projects</span><span class="zh">项目</span></a>
+                <a href="/#about"><span class="en">About</span><span class="zh">关于</span></a>
+                <a href="/#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+            </nav>
+
+            <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN</button>
+        </div>
+    </header>
+    <main>
+        <section class="p-hero">
+            <div class="wrap">
+                <a class="crumb" href="/projects/">← <span class="en">All projects</span><span class="zh">全部项目</span></a>
+
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <h1><span class="ico" aria-hidden="true">🌱</span>Douya HTML Studio</h1>
+                        <p class="p-tagline"><span><span class="en">A drag-and-drop visual HTML builder: drop a module on the canvas, click to type, export one self-contained .html file.</span><span class="zh">拖拽式可视化 HTML 网页编辑器：把模块拖到画布上，点一下就改字，导出一个自包含的 .html 文件。</span></span></p>
+                        <div class="badges">
+                            <span class="badge is-version">v5.0.0</span>
+                            <span class="badge ">MIT</span>
+                            <span class="badge "><span class="en">Windows 10/11 · Android 7.0+</span><span class="zh">Windows 10/11 · Android 7.0+</span></span>
+                            <span class="badge "><span class="en">Chinese &amp; English editions (two separate apps)</span><span class="zh">中文版 / 英文版（两个独立程序）</span></span>
+                        </div>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="https://github.com/yzxhha/douya-html-studio/releases/latest" target="_blank" rel="noopener"><span class="en">Download</span><span class="zh">下载</span></a>
+                            <a class="btn" href="https://github.com/yzxhha/douya-html-studio" target="_blank" rel="noopener"><span class="en">Source on GitHub</span><span class="zh">GitHub 源码</span></a>
+                            <a class="btn" href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" rel="noopener"><span class="en">Releases</span><span class="zh">版本列表</span></a>
+                        </div>
+                    </div>
+
+                    <figure class="hero-cover"><img src="../assets/shots/en-desktop-editor.jpg" alt="Douya HTML Studio screenshot" width="1280" height="762" loading="eager" decoding="async"></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap p-body">
+            <article class="p-main">
+                <h2><span class="en">Overview</span><span class="zh">概览</span></h2>
+        <p><span class="en">Built for people who don't write code. Nineteen modules on the left, a canvas on the right: drag it in, double-click to type, pick a style and an entrance animation, hit Export — and you get one file with inline CSS, a few lines of JS and zero external requests. Double-click to open it, or send it to someone.</span><span class="zh">面向不写代码的人。左边是 19 种模块，右边是画布：拖上去、双击改字、挑样式和入场动画，点「导出页面」就得到一个文件 —— 内联 CSS、几行 JS、不请求任何外部资源。双击能打开，也能直接发给别人。</span></p>
+        <p><span class="en">The editor ships its own loopback HTTP server and autosaves drafts to localStorage: no network, no upload, no account, no telemetry. On Windows a Python launcher opens an Edge/Chrome app window; on Android a WebView loads the same local server. Both share one copy of the editor core.</span><span class="zh">编辑器自带一个本地回环 HTTP 服务器，草稿自动存进浏览器 localStorage：不联网、不上传、没有账号，也没有遥测。Windows 版用 Python 启动器拉起 Edge/Chrome 应用窗口，安卓版用 WebView 加载本地服务，两端共用同一份编辑器核心。</span></p>
+
+                <h2><span class="en">Highlights</span><span class="zh">亮点</span></h2>
+                <ul class="feat">
+            <li><span class="en">19 module types plus a search box: heading, paragraph, button, image, card, shape, input, navbar, icon, carousel, table, progress bar, badge, notice, stat block, quote, list, divider, raw HTML</span><span class="zh">19 种模块 + 搜索框：标题、段落、按钮、图片、卡片、形状、输入框、导航、图标、轮播、表格、进度条、徽章、公告、数据块、引用、列表、分割线、原生 HTML 片段</span></li>
+            <li><span class="en">Snapping: 4 / 8 / 16 px grid, guide lines within 5 px of centre or thirds that name what they locked onto, Alt to drag freely, arrow keys for 1 px nudges, eight resize handles</span><span class="zh">吸附与微调：4 / 8 / 16px 网格，距中线或三分之一 5px 内出现参考线并写明吸附对象，按住 Alt 自由拖拽，方向键 1px 微调，8 个缩放手柄</span></li>
+            <li><span class="en">Layers &amp; history: rename, hide, lock, reorder, 30-step undo, autosave on every change with the save time in the status bar</span><span class="zh">图层与历史：重命名、隐藏、锁定、排序，撤销 30 步，每次改动自动保存并在状态栏显示保存时间</span></li>
+            <li><span class="en">12 entrance animations: fade, slide, zoom, rotate, flip, blur and more — duration, delay, easing and loop, triggered on load or on scroll, previewable on the canvas</span><span class="zh">12 种入场动画：淡入、上下左右滑动、缩放、旋转、翻转、模糊等，可调时长、延时、缓动、循环，按加载或滚动触发，画布内可直接试播</span></li>
+            <li><span class="en">8 templates and three preview widths: blank, product landing, profile, event signup, portfolio, blog, dashboard, launch; confirm the real page at desktop / tablet / phone width before exporting</span><span class="zh">8 套模板与三档预览：空白、产品落地页、个人主页、活动报名、作品集、博客、数据看板、新品发布；导出前按桌面 / 平板 / 手机宽度确认真实效果</span></li>
+            <li><span class="en">Single-file export: inline CSS and minimal JS, with meta description, keywords and Open Graph tags; projects can be saved as .json and reopened</span><span class="zh">单文件导出：内联 CSS 与最小 JS，写入 meta description、keywords 与 Open Graph；工程还能存成 .json 下次打开</span></li>
+                </ul>
+
+                
+        <h2><span class="en">Screenshots</span><span class="zh">截图</span></h2>
+        <div class="shots">
+            <figure class="">
+                <img src="../assets/shots/en-desktop-panel.jpg" alt="Properties inspector" loading="lazy" decoding="async">
+                <figcaption><span class="en">Properties inspector</span><span class="zh">右侧属性面板</span></figcaption>
+            </figure>
+            <figure class="">
+                <img src="../assets/shots/en-desktop-dark.jpg" alt="Dark editor theme, canvas stays white" loading="lazy" decoding="async">
+                <figcaption><span class="en">Dark editor theme, canvas stays white</span><span class="zh">深色编辑器主题（画布保持白色）</span></figcaption>
+            </figure>
+            <figure class="phone">
+                <img src="../assets/shots/en-android-editor.jpg" alt="Android build: edit and export on a phone" loading="lazy" decoding="async">
+                <figcaption><span class="en">Android build: edit and export on a phone</span><span class="zh">安卓版：手机上的拖拽与导出</span></figcaption>
+            </figure>
+        </div>
+                
+        <h2><span class="en">Download</span><span class="zh">下载</span></h2>
+        <ul class="other-list">
+            <li><a href="https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-windows-setup.exe" target="_blank" rel="noopener"><span class="en">Windows setup (Chinese)</span><span class="zh">Windows 安装程序（中文）</span> ↓</a></li>
+            <li><a href="https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-windows-setup.exe" target="_blank" rel="noopener"><span class="en">Windows setup (English)</span><span class="zh">Windows 安装程序（英文）</span> ↓</a></li>
+            <li><a href="https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-android.apk" target="_blank" rel="noopener"><span class="en">Android APK (Chinese)</span><span class="zh">Android APK（中文）</span> ↓</a></li>
+            <li><a href="https://github.com/yzxhha/douya-html-studio/releases/download/v5.0.0/douya-html-studio-5.0.0-en-android.apk" target="_blank" rel="noopener"><span class="en">Android APK (English)</span><span class="zh">Android APK（英文）</span> ↓</a></li>
+        </ul>
+                
+        <h2><span class="en">How to start</span><span class="zh">怎么开始</span></h2>
+        <ol class="steps">
+            <li><span class="en">Install: run the Windows setup (per-user, no admin rights) or sideload the APK.</span><span class="zh">安装：Windows 走安装程序（逐用户安装，不需要管理员），安卓直接装 APK。</span></li>
+            <li><span class="en">Pick a starting point: apply one of the templates, or drag modules in and double-click any text.</span><span class="zh">选起点：应用打开时画布上已有演示页，套一套模板，或从左侧拖模块、双击改字。</span></li>
+            <li><span class="en">Export: hit Export page, check it at each width, and the file lands in Downloads (Windows) or Download/Douya HTML Studio (Android).</span><span class="zh">导出：点「导出页面」，先按宽度确认，文件落到 Windows 的下载目录或安卓的 Download/Douya HTML Studio。</span></li>
+        </ol>
+
+                <pre class="code-block"><code>cd desktop
+py launcher\launcher.py                  <span class="c"># 不打包直接跑编辑器</span>
+py -m pip install --upgrade pyinstaller
+pwsh -File .\build.ps1                    <span class="c"># 构建 Windows 安装程序</span></code></pre>
+
+                
+        <h2><span class="en">Known limits</span><span class="zh">已知限制</span></h2>
+        <ul class="feat">
+            <li><span class="en">The canvas is designed at 1200 px desktop width; phones show it at ~30% with pinch-zoom up to 100%, so fine layout work belongs on the desktop.</span><span class="zh">画布按 1200px 桌面宽度设计，手机上默认缩到约 30%（双指可放大到 100%），精细排版建议在桌面做。</span></li>
+            <li><span class="en">Single page only: no multi-page sites, routing or backend — the export is static HTML.</span><span class="zh">只做单页：没有多页站点、路由或后端，导出的是静态 HTML。</span></li>
+            <li><span class="en">The Windows build relies on an installed Edge or Chrome; it does not bundle a browser engine.</span><span class="zh">Windows 版依赖本机已安装的 Edge 或 Chrome，不自带浏览器内核。</span></li>
+            <li><span class="en">The APK is self-signed and on no store; some devices need the install-unknown-apps permission.</span><span class="zh">APK 自签名、未上架任何应用商店，部分设备需要打开「允许安装未知应用」。</span></li>
+        </ul>
+            </article>
+
+            <aside class="p-side">
+                <div class="card">
+                    <h3><span class="en">Details</span><span class="zh">项目信息</span></h3>
+                    <dl class="meta-list">
+                <div><dt><span class="en">Version</span><span class="zh">版本</span></dt><dd><span class="en">v5.0.0</span><span class="zh">v5.0.0</span></dd></div>
+                <div><dt><span class="en">License</span><span class="zh">许可</span></dt><dd><span class="en">MIT</span><span class="zh">MIT</span></dd></div>
+                <div><dt><span class="en">Platform</span><span class="zh">平台</span></dt><dd><span class="en">Windows 10/11 · Android 7.0+</span><span class="zh">Windows 10/11 · Android 7.0+</span></dd></div>
+                <div><dt><span class="en">Interface</span><span class="zh">界面语言</span></dt><dd><span class="en">Chinese &amp; English editions (two separate apps)</span><span class="zh">中文版 / 英文版（两个独立程序）</span></dd></div>
+                <div><dt><span class="en">Updated</span><span class="zh">最近更新</span></dt><dd><span class="en">2026-12-31</span><span class="zh">2026-12-31</span></dd></div>
+                    </dl>
+                </div>
+
+                <div class="card">
+                    <h3><span class="en">Other projects</span><span class="zh">其他项目</span></h3>
+                    <ul class="other-list">
+            <li><a href="/projects/douya-sdr-suite/"><span><span class="en">douya-sdr-suite</span><span class="zh">豆芽SDR套件</span></span><span class="v">v1.0.1</span></a></li>
+            <li><a href="/projects/esp32-sdr-console/"><span><span class="en">ESP32 SDR Console</span><span class="zh">ESP32 调谐控制台</span></span><span class="v">v0.2.0</span></a></li>
+            <li><a href="/projects/douya-freq-log/"><span><span class="en">Douya Frequency Log</span><span class="zh">豆芽守听日志</span></span><span class="v">v1.0.0</span></a></li>
+            <li><a href="/projects/python-packaging-tool/"><span><span class="en">Fully automatic Python packaging tool</span><span class="zh">Python 打包工作台</span></span><span class="v">—</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <p>
+                        <span class="en">Everything here is open source. Found a bug or want a feature? Open an issue on GitHub.</span>
+                        <span class="zh">这里的项目全部开源。发现 bug 或想要新功能，去 GitHub 提 issue 就行。</span>
+                    </p>
+                    <p style="margin-top:8px">
+                        <a href="https://github.com/yzxhha/douya-html-studio/issues" target="_blank" rel="noopener">
+                            <span class="en">Open an issue →</span>
+                            <span class="zh">提一个 issue →</span>
+                        </a>
+                    </p>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>
+                &copy; 2026 yzxhha
+                <span class="sep">·</span>
+                <span class="en">Built with zero dependencies, hosted on GitHub Pages</span>
+                <span class="zh">零依赖构建 · 托管于 GitHub Pages</span>
+            </p>
+            <p class="footer-links">
+                <a href="/">yzxhha.github.io</a>
+                <span class="sep">·</span>
+                <a href="/projects/">项目总览</a>
+                <span class="sep">·</span>
+                <a href="https://github.com/yzxhha/yzxhha.github.io">本站源码</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="/projects/assets/projects.js?v=1" defer></script>
+</body>
+</html>
