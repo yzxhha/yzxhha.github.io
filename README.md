@@ -1,6 +1,6 @@
-# yzxhha.github.io
+# yzxhha.qd.je
 
-个人主页，托管于 GitHub Pages：<https://yzxhha.github.io>
+个人主页，托管于 GitHub Pages：<https://yzxhha.qd.je>
 
 零依赖静态站点：没有构建步骤、没有 npm、没有框架，改完直接 push 即可上线。
 
@@ -52,4 +52,4 @@ python -m http.server 8000
 
 ---
 
-Personal homepage hosted with GitHub Pages: <https://yzxhha.github.io>
+Personal homepage hosted with GitHub Pages: <https://yzxhha.qd.je>

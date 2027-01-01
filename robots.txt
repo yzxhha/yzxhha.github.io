@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yzxhha.github.io/sitemap.xml
+Sitemap: https://yzxhha.qd.je/sitemap.xml

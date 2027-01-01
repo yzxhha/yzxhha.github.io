@@ -12,7 +12,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 YEAR = datetime.date.today().year
-SITE = "https://yzxhha.github.io"
+SITE = "https://yzxhha.qd.je"
 GH = "https://github.com/yzxhha"
 
 # ---------------------------------------------------------------- 项目数据
@@ -402,7 +402,7 @@ def head(title_zh, title_en, desc, canonical, depth):
     <meta property="og:title" content="%(tz)s">
     <meta property="og:description" content="%(desc)s">
     <meta property="og:url" content="%(canonical)s">
-    <meta property="og:image" content="https://yzxhha.github.io/assets/og.png">
+    <meta property="og:image" content="https://yzxhha.qd.je/assets/og.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -448,7 +448,7 @@ def foot():
                 <span class="zh">零依赖构建 · 托管于 GitHub Pages</span>
             </p>
             <p class="footer-links">
-                <a href="/">yzxhha.github.io</a>
+                <a href="/">yzxhha.qd.je</a>
                 <span class="sep">·</span>
                 <a href="/projects/">项目总览</a>
                 <span class="sep">·</span>
