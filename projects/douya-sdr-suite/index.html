@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>douya-sdr-suite · 豆芽SDR套件</title>
 
-    <meta name="description" content="跨平台 SDR 全功能套件：17 个模块、8 类解码器，桌面与安卓共用同一套 C 语言 DSP 核心。">
+    <meta name="description" content="跨平台 SDR 全功能套件：17 个模块、8 类解码器、32 款内置设备，桌面与安卓共用同一套 C 语言 DSP 核心。">
     <meta name="author" content="yzxhha">
     <meta name="theme-color" content="#ffffff">
     <meta name="color-scheme" content="light">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="yzxhha">
     <meta property="og:title" content="douya-sdr-suite · 豆芽SDR套件">
-    <meta property="og:description" content="跨平台 SDR 全功能套件：17 个模块、8 类解码器，桌面与安卓共用同一套 C 语言 DSP 核心。">
+    <meta property="og:description" content="跨平台 SDR 全功能套件：17 个模块、8 类解码器、32 款内置设备，桌面与安卓共用同一套 C 语言 DSP 核心。">
     <meta property="og:url" content="https://yzxhha.dpdns.org/projects/douya-sdr-suite/">
     <meta property="og:image" content="https://yzxhha.dpdns.org/assets/og.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -56,9 +56,9 @@
                 <div class="hero-grid">
                     <div class="hero-copy">
                         <h1><span class="ico" aria-hidden="true">SS</span>douya-sdr-suite</h1>
-                        <p class="p-tagline"><span><span class="en">A cross-platform SDR toolkit: 17 modules and 8 decoder families sharing one C DSP core across desktop and Android.</span><span class="zh">跨平台 SDR 全功能套件：17 个模块、8 类解码器，桌面与安卓共用同一套 C 语言 DSP 核心。</span></span></p>
+                        <p class="p-tagline"><span><span class="en">A cross-platform SDR toolkit: 17 modules, 8 decoder families and 32 built-in devices over one shared C DSP core.</span><span class="zh">跨平台 SDR 全功能套件：17 个模块、8 类解码器、32 款内置设备，桌面与安卓共用同一套 C 语言 DSP 核心。</span></span></p>
                         <div class="badges">
-                            <span class="badge is-version">v1.0.1</span>
+                            <span class="badge is-version">v1.0.2</span>
                             <span class="badge ">MIT</span>
                             <span class="badge "><span class="en">Windows 10/11 x64 · Android 7.0+</span><span class="zh">Windows 10/11 x64 · Android 7.0+</span></span>
                             <span class="badge "><span class="en">Simplified Chinese / English</span><span class="zh">简体中文 / English（四级切换）</span></span>
@@ -82,24 +82,26 @@
             <article class="p-main">
                 <h2><span class="en">Overview</span><span class="zh">概览</span></h2>
         <p><span class="en">A standalone software-defined-radio workbench that pulls the main capabilities of SDRSharp, HDSDR, SDR++, SDRAngel, GQRX and CubicSDR into one window: spectrum, waterfall, demodulation, decoders, recording, maps, satellites and plugins.</span><span class="zh">完全独立的软件定义无线电工作台，目标是把 SDRSharp、HDSDR、SDR++、SDRAngel、GQRX、CubicSDR 的主要能力合到一处：频谱、瀑布、解调、解码、录放、地图、卫星、插件都在同一个界面里。</span></p>
-        <p><span class="en">The Windows build is a Python 3.10+ tkinter + matplotlib app; the Android build is Kotlin + Jetpack Compose loading the same libdspcore over JNI — one copy of the decoding and DSP logic, identical behaviour on both sides.</span><span class="zh">Windows 版是 Python 3.10+ 的 tkinter + matplotlib 桌面程序，安卓版是 Kotlin + Jetpack Compose，通过 JNI 加载同一个 libdspcore —— 同一份解码和 DSP 逻辑，两端行为一致。</span></p>
+        <p><span class="en">The Windows build is a Python 3.10+ tkinter + matplotlib app; the Android build is Kotlin + Jetpack Compose loading the same libdspcore over JNI — one copy of the decoding and DSP logic, identical behaviour on both sides. Version 1.0.2 is a usability pass: bigger hit targets, scrollable rails on both sides, no more clipped panels, and device support widened to "if it is identifiable, it connects".</span><span class="zh">Windows 版是 Python 3.10+ 的 tkinter + matplotlib 桌面程序，安卓版是 Kotlin + Jetpack Compose，通过 JNI 加载同一个 libdspcore —— 同一份解码和 DSP 逻辑，两端行为一致。1.0.2 是一次可用性专项：放大点击目标、左右栏都能滚动、面板不再被裁切，设备支持扩到「认得出就接得上」。</span></p>
 
                 <h2><span class="en">Highlights</span><span class="zh">亮点</span></h2>
                 <ul class="feat">
-            <li><span class="en">Spectrum &amp; waterfall: FFT display, five averaging modes, RBW/VBW, peak search, wheel zoom, drag pan, box zoom, click-to-tune; five waterfall palettes, speed 1–100, depth 64–2048</span><span class="zh">频谱与瀑布：FFT 频谱、五种平均、RBW/VBW、峰值搜索、滚轮缩放、拖动平移、框选放大、单击调谐；瀑布支持五种配色、速度 1~100、深度 64~2048</span></li>
+            <li><span class="en">Usability (1.0.2): the four main buttons are taller and easier to hit with Devices pinned to the toolbar; the left rail scrolls vertically, the eleven right-hand pages switch via a panel dropdown plus arrows, and each page scrolls inside itself so controls are never clipped</span><span class="zh">界面可用性（1.0.2）：启动 / 停止 / 扫描 / 设备四个主按钮加大加高，「设备」常驻工具栏；左栏可竖向滚动，右栏 11 个功能页改成「面板下拉 + ◀ ▶」切换，每页自带滚动容器，参数控件不会再被右边吃掉</span></li>
+            <li><span class="en">Spectrum &amp; waterfall: FFT display, five averaging modes, RBW/VBW, peak search, wheel zoom, drag pan, box zoom, click-to-tune; five waterfall palettes, speed 1–100, depth 64–2048, redrawn at real pixel size on resize with no white blocks</span><span class="zh">频谱与瀑布：FFT 频谱、五种平均、RBW/VBW、峰值搜索、滚轮缩放、拖动平移、框选放大、单击调谐；瀑布支持五种配色、速度 1~100、深度 64~2048，缩放时按真实像素重绘、不留白块</span></li>
             <li><span class="en">Demodulation &amp; S-meter: WFM/NFM/AM/USB/LSB/CW/RTTY/RAW with bandwidth, audio filters, squelch, AGC and auto-notch; bar and arc S-meter with peak hold and threshold</span><span class="zh">解调与 S 表：WFM/NFM/AM/USB/LSB/CW/RTTY/RAW，带宽、音频滤波、静噪、AGC、自动陷波；S 表条形与弧形双显示，峰值锁定与门限线</span></li>
             <li><span class="en">8 decoder families: RDS, POCSAG, ADS-B, ACARS, APRS, DCF77, weather fax, DMR/P25/D-STAR</span><span class="zh">8 类解码器：RDS、POCSAG、ADS-B、ACARS、APRS、DCF77、气象传真、DMR/P25/D-STAR</span></li>
+            <li><span class="en">Device coverage: 32 built-in models (RTL-SDR including Nooelec and Terrratec, Airspy, HackRF, SDRplay RSP, LimeSDR, ADALM-PLUTO, bladeRF, Funcube, USRP B200/B210 and more), unlisted devices fall back to a generic SoapySDR path, Windows enumerates through native PnP, and an RTL-TCP source turns any rtl_tcp host into a local radio</span><span class="zh">设备覆盖：32 款内置型号（RTL-SDR 全系含 Nooelec/Terrratec、Airspy、HackRF、SDRplay RSP、LimeSDR、ADALM-PLUTO、bladeRF、Funcube、USRP B200/B210 等）+ 未收录设备自动归入「通用 SDR」交给 SoapySDR；Windows 走系统 PnP 枚举，插上即可见；另有 RTL-TCP 网络源，填 host:port 就能用树莓派或远端的 rtl_tcp</span></li>
             <li><span class="en">Recording &amp; IQ: WAV record/playback with speed and scrubbing; .cs16 IQ capture with JSON metadata, spectrum redraw and arbitrary seek</span><span class="zh">录放与 IQ：WAV 录制回放、变速与进度拖动；.cs16 IQ 落盘、元信息 JSON、频谱重绘、任意定位</span></li>
             <li><span class="en">Maps &amp; satellites: seven map layers, tile cache, five-step coverage rings, KML/GeoJSON export; TLE management, J2-perturbed pass prediction, auto-tune and auto-IQ</span><span class="zh">地图与卫星：七图层地图、瓦片缓存、五色阶覆盖圈、KML/GeoJSON 导出；TLE 管理、含 J2 摄动的过境预报、自动调谐与自动 IQ 录制</span></li>
-            <li><span class="en">Engineering: 111 Q-codes, local Whisper transcription, signal heatmaps, 10-band EQ and noise reduction, scheduled scans, a plugin.json plugin system, 20-device identification, 149 unit tests</span><span class="zh">工程化：Q 语言 111 条、本地 Whisper 转写、信号热力图、10 段均衡与降噪、定时扫描、plugin.json 插件系统、20 型设备识别，149 项单元测试</span></li>
+            <li><span class="en">Engineering: 111 Q-codes, local Whisper transcription, signal heatmaps, 10-band EQ and noise reduction, scheduled scans, a plugin.json plugin system, 151 unit tests</span><span class="zh">工程化：Q 语言 111 条、本地 Whisper 转写、信号热力图、10 段均衡与降噪、定时扫描、plugin.json 插件系统，151 项单元测试</span></li>
                 </ul>
 
                 
                 
         <h2><span class="en">Download</span><span class="zh">下载</span></h2>
         <ul class="other-list">
-            <li><a href="https://github.com/yzxhha/douya-sdr-suite/releases/download/v1.0.1/douya-sdr-suite-1.0.1-windows-x64.exe" target="_blank" rel="noopener"><span class="en">Windows x64 single-file exe (72.8 MB)</span><span class="zh">Windows x64 单文件 exe（72.8 MB）</span> ↓</a></li>
-            <li><a href="https://github.com/yzxhha/douya-sdr-suite/releases/download/v1.0.1/douya-sdr-suite-1.0.1-android.apk" target="_blank" rel="noopener"><span class="en">Android APK (18.3 MB)</span><span class="zh">Android APK（18.3 MB）</span> ↓</a></li>
+            <li><a href="https://github.com/yzxhha/douya-sdr-suite/releases/download/v1.0.2/douya-sdr-suite-1.0.2-windows-x64.exe" target="_blank" rel="noopener"><span class="en">Windows x64 single-file exe (72.9 MB)</span><span class="zh">Windows x64 单文件 exe（72.9 MB）</span> ↓</a></li>
+            <li><a href="https://github.com/yzxhha/douya-sdr-suite/releases/download/v1.0.2/douya-sdr-suite-1.0.2-android.apk" target="_blank" rel="noopener"><span class="en">Android APK (18.3 MB)</span><span class="zh">Android APK（18.3 MB）</span> ↓</a></li>
         </ul>
                 
         <h2><span class="en">How to start</span><span class="zh">怎么开始</span></h2>
@@ -118,6 +120,7 @@ cd c核心 &amp;&amp; make                         <span class="c"># 编译 libd
         <h2><span class="en">Known limits</span><span class="zh">已知限制</span></h2>
         <ul class="feat">
             <li><span class="en">You need a supported SDR (RTL-SDR and friends) to receive anything — the software cannot invent IQ data.</span><span class="zh">需要自备受支持的 SDR 设备（如 RTL-SDR）才能收到信号，纯软件无法凭空产生 IQ 数据。</span></li>
+            <li><span class="en">The exe does not bundle libdspcore.dll, so DSP runs in pure Python: same features, slower; compile the C core yourself if you need top speed. The Android build only carries the version bump this round.</span><span class="zh">exe 里没有打包 libdspcore.dll，DSP 目前走纯 Python：功能一样，速度慢一些；要极致性能请自行编译 C 核心。安卓端本次只同步了版本号。</span></li>
             <li><span class="en">The Android project ships without a gradle wrapper, and its path must not contain Chinese characters or AGP refuses to build.</span><span class="zh">安卓工程未附带 gradle wrapper，且工程路径不能含中文，否则 AGP 会直接拒绝构建。</span></li>
             <li><span class="en">The exe and APK are not code-signed, so the first launch needs a manual allow.</span><span class="zh">exe 与 APK 未做代码签名，首次运行需要手动放行。</span></li>
         </ul>
@@ -127,18 +130,18 @@ cd c核心 &amp;&amp; make                         <span class="c"># 编译 libd
                 <div class="card">
                     <h3><span class="en">Details</span><span class="zh">项目信息</span></h3>
                     <dl class="meta-list">
-                <div><dt><span class="en">Version</span><span class="zh">版本</span></dt><dd><span class="en">v1.0.1</span><span class="zh">v1.0.1</span></dd></div>
+                <div><dt><span class="en">Version</span><span class="zh">版本</span></dt><dd><span class="en">v1.0.2</span><span class="zh">v1.0.2</span></dd></div>
                 <div><dt><span class="en">License</span><span class="zh">许可</span></dt><dd><span class="en">MIT</span><span class="zh">MIT</span></dd></div>
                 <div><dt><span class="en">Platform</span><span class="zh">平台</span></dt><dd><span class="en">Windows 10/11 x64 · Android 7.0+</span><span class="zh">Windows 10/11 x64 · Android 7.0+</span></dd></div>
                 <div><dt><span class="en">Interface</span><span class="zh">界面语言</span></dt><dd><span class="en">Simplified Chinese / English</span><span class="zh">简体中文 / English（四级切换）</span></dd></div>
-                <div><dt><span class="en">Updated</span><span class="zh">最近更新</span></dt><dd><span class="en">2026-12-31</span><span class="zh">2026-12-31</span></dd></div>
+                <div><dt><span class="en">Updated</span><span class="zh">最近更新</span></dt><dd><span class="en">2027-01-01</span><span class="zh">2027-01-01</span></dd></div>
                     </dl>
                 </div>
 
                 <div class="card">
                     <h3><span class="en">Other projects</span><span class="zh">其他项目</span></h3>
                     <ul class="other-list">
-            <li><a href="/projects/douya-html-studio/"><span><span class="en">Douya HTML Studio</span><span class="zh">豆芽HTML编辑器</span></span><span class="v">v5.0.0</span></a></li>
+            <li><a href="/projects/douya-html-studio/"><span><span class="en">Douya HTML Studio</span><span class="zh">豆芽HTML编辑器</span></span><span class="v">v6.0.0</span></a></li>
             <li><a href="/projects/esp32-sdr-console/"><span><span class="en">ESP32 SDR Console</span><span class="zh">ESP32 调谐控制台</span></span><span class="v">v0.2.0</span></a></li>
             <li><a href="/projects/douya-freq-log/"><span><span class="en">Douya Frequency Log</span><span class="zh">豆芽守听日志</span></span><span class="v">v1.0.0</span></a></li>
             <li><a href="/projects/python-packaging-tool/"><span><span class="en">Fully automatic Python packaging tool</span><span class="zh">Python 打包工作台</span></span><span class="v">—</span></a></li>
