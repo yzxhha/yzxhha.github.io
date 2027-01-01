@@ -1,0 +1,123 @@
+/* ============================================================
+   yzxhha.github.io — 交互脚本（原生 JS，无依赖）
+   1. 中英切换（记忆用户选择）
+   2. 顶栏导航高亮
+   3. 滚动入场动画
+   ============================================================ */
+
+(function () {
+    'use strict';
+
+    var root = document.documentElement;
+    var langBtn = document.getElementById('langBtn');
+    var STORAGE_KEY = 'yzxhha-lang';
+    var TITLES = {
+        zh: 'yzxhha · 学生开发者 / 开源爱好者',
+        en: 'yzxhha · Student Developer & Open Source Enthusiast'
+    };
+
+    /* ---------- 1. 语言切换 ---------- */
+    function applyLang(lang) {
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        document.title = TITLES[lang] || TITLES.zh;
+        if (langBtn) {
+            langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+            langBtn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+        }
+    }
+
+    function readSavedLang() {
+        try {
+            var value = localStorage.getItem(STORAGE_KEY);
+            return value === 'en' || value === 'zh' ? value : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function saveLang(lang) {
+        try {
+            localStorage.setItem(STORAGE_KEY, lang);
+        } catch (error) {
+            /* 隐私模式下忽略 */
+        }
+    }
+
+    var initialLang = readSavedLang();
+    if (initialLang) {
+        applyLang(initialLang);
+    } else {
+        applyLang('zh');
+    }
+
+    if (langBtn) {
+        langBtn.addEventListener('click', function () {
+            var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+            applyLang(next);
+            saveLang(next);
+        });
+    }
+
+    /* ---------- 2. 导航高亮 ---------- */
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+    var sections = navLinks
+        .map(function (link) {
+            var id = (link.getAttribute('href') || '').replace('#', '');
+            return id ? document.getElementById(id) : null;
+        })
+        .filter(Boolean);
+
+    function markActive(id) {
+        navLinks.forEach(function (link) {
+            link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+        });
+    }
+
+    if ('IntersectionObserver' in window && sections.length) {
+        var spy = new IntersectionObserver(
+            function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        markActive(entry.target.id);
+                    }
+                });
+            },
+            { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+        );
+
+        sections.forEach(function (section) {
+            spy.observe(section);
+        });
+    }
+
+    /* ---------- 3. 入场动画 ---------- */
+    var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+    if (!('IntersectionObserver' in window) || !revealItems.length) {
+        revealItems.forEach(function (item) {
+            item.classList.add('is-visible');
+        });
+        return;
+    }
+
+    var revealer = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry, index) {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                var target = entry.target;
+                window.setTimeout(function () {
+                    target.classList.add('is-visible');
+                }, index * 60);
+                revealer.unobserve(target);
+            });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+
+    revealItems.forEach(function (item) {
+        revealer.observe(item);
+    });
+})();

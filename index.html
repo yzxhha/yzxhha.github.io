@@ -1,268 +1,470 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>yzxhha - Personal Homepage</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        :root {
-            --bg: #0d1117;
-            --card: #161b22;
-            --border: #30363d;
-            --text: #c9d1d9;
-            --text-bright: #f0f6fc;
-            --accent: #58a6ff;
-            --accent2: #3fb950;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-        
-        /* Language toggle */
-        .lang-switch {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-        }
-        .lang-switch button {
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 6px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-left: 6px;
-            transition: all 0.2s;
-        }
-        .lang-switch button:hover { border-color: var(--accent); color: var(--accent); }
-        .lang-switch button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-        
-        /* Container */
-        .container { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
-        
-        /* Hero */
-        .hero { text-align: center; margin-bottom: 60px; }
-        .hero h1 { font-size: 2.5em; color: var(--text-bright); margin-bottom: 10px; }
-        .hero .subtitle { font-size: 1.2em; color: var(--accent); margin-bottom: 15px; }
-        .hero .desc { max-width: 500px; margin: 0 auto; font-size: 0.95em; }
-        
-        /* Sections */
-        .section { margin-bottom: 50px; }
-        .section h2 { color: var(--text-bright); font-size: 1.5em; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-        
-        /* Cards */
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 15px;
-            transition: border-color 0.2s;
-        }
-        .card:hover { border-color: var(--accent); }
-        .card h3 { color: var(--accent); margin-bottom: 8px; }
-        .card p { font-size: 0.9em; margin-bottom: 10px; }
-        .card a { color: var(--accent2); text-decoration: none; font-size: 0.85em; }
-        .card a:hover { text-decoration: underline; }
-        .card .badges { margin-top: 10px; }
-        .card .badges span {
-            display: inline-block;
-            background: #21262d;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2px 10px;
-            font-size: 0.75em;
-            margin-right: 6px;
-            margin-top: 4px;
-        }
-        
-        /* Contact */
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
-        .contact-item {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text);
-            transition: border-color 0.2s;
-        }
-        .contact-item:hover { border-color: var(--accent); color: var(--accent); }
-        .contact-item .icon { font-size: 1.3em; flex: none; }
-        .contact-item .meta { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
-        .contact-item .label { font-size: 0.9em; }
-        .contact-item .handle { font-size: 0.74em; color: #8b949e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .contact-item:hover .handle { color: var(--accent); opacity: 0.85; }
-        
-        /* Footer */
-        footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); font-size: 0.85em; color: #484f58; }
-        
-        /* Language display */
-        .lang-zh { display: none; }
-        body[data-lang="zh"] .lang-en { display: none; }
-        body[data-lang="zh"] .lang-zh { display: block; }
-        body[data-lang="zh"] .lang-zh-inline { display: inline; }
-        body[data-lang="en"] .lang-zh-inline { display: none; }
-        .lang-zh-inline { display: none; }
-    </style>
+    <title>yzxhha · 学生开发者 / 开源爱好者</title>
+
+    <meta name="description" content="yzxhha 的个人主页：来自天津的学生开发者，做零依赖的离线工具 —— 豆芽HTML编辑器、豆芽SDR套件、ESP32 小硬件。">
+    <meta name="theme-color" content="#0a0e14">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="yzxhha · 学生开发者 / 开源爱好者">
+    <meta property="og:description" content="零依赖的离线工具：可视化 HTML 编辑器、跨平台 SDR 套件、ESP32 硬件项目。">
+    <meta property="og:url" content="https://yzxhha.github.io/">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-lang="en">
+<body>
+    <!-- ===== 顶栏 ===== -->
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" href="#top">
+                <span class="dot" aria-hidden="true"></span>
+                <span>yzxhha</span>
+            </a>
 
-    <!-- Language Switch -->
-    <div class="lang-switch">
-        <button onclick="switchLang('en')" id="btn-en" class="active">EN</button>
-        <button onclick="switchLang('zh')" id="btn-zh">中文</button>
-    </div>
+            <nav class="nav" aria-label="主导航">
+                <a href="#about"><span class="en">About</span><span class="zh">关于</span></a>
+                <a href="#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+                <a href="#skills"><span class="en">Skills</span><span class="zh">技能</span></a>
+                <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+            </nav>
 
-    <div class="container">
-        <!-- Hero -->
-        <div class="hero">
-            <h1>yzxhha</h1>
-            <div class="subtitle">
-                <span class="lang-en">Student Developer &amp; Open Source Enthusiast</span>
-                <span class="lang-zh">学生开发者 / 开源爱好者</span>
-            </div>
-            <div class="desc">
-                <span class="lang-en">Middle school student from Tianjin, China. Self-taught in programming, building offline tools with zero dependencies.</span>
-                <span class="lang-zh">来自中国天津的中学生，自学编程，专注于构建零依赖的离线工具。</span>
-            </div>
+            <button class="lang-btn" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN</button>
         </div>
+    </header>
 
-        <!-- About -->
-        <div class="section">
-            <h2>
-                <span class="lang-en">About Me</span>
-                <span class="lang-zh">关于我</span>
-            </h2>
-            <div class="card">
-                <p>
-                    <span class="lang-en">Hi! I'm a middle school student who loves coding. I build practical tools that run offline — no framework, no server, just pure functionality. I'm also into SDR (RTL-SDR v6), amateur radio (studying for my license), and ESP32 projects.</span>
-                    <span class="lang-zh">你好！我是一名热爱编程的中学生。我开发实用的离线工具——无框架、无服务器，纯粹的功能。同时我也玩 SDR（RTL-SDR v6）、业余无线电（备考执照中）和 ESP32 项目。</span>
-                </p>
-            </div>
-        </div>
+    <main id="top">
+        <!-- ===== 首屏 ===== -->
+        <section class="hero">
+            <div class="wrap">
+                <div class="avatar" aria-hidden="true">Y</div>
 
-        <!-- Projects -->
-        <div class="section">
-            <h2>
-                <span class="lang-en">Projects</span>
-                <span class="lang-zh">项目</span>
-            </h2>
-            
-            <div class="card">
-                <h3>🌱 Douya HTML Studio</h3>
-                <p>
-                    <span class="lang-en">Offline drag-and-drop HTML page builder for Windows &amp; Android. Zero frontend dependencies. Export single self-contained .html files.</span>
-                    <span class="lang-zh">Windows 和 Android 平台的离线拖拽式 HTML 页面构建器。零前端依赖，导出独立的 .html 文件。</span>
+                <h1>yzxhha</h1>
+                <p class="role">
+                    <span class="en">Student Developer &amp; Open Source Enthusiast</span>
+                    <span class="zh">学生开发者 / 开源爱好者</span>
                 </p>
-                <div class="badges">
-                    <span>v3.0.0</span>
-                    <span>Windows</span>
-                    <span>Android</span>
-                    <span>Offline</span>
+                <p class="intro">
+                    <span class="en">Middle-school student from Tianjin, China. I build offline tools with zero dependencies — download, double-click, done.</span>
+                    <span class="zh">来自中国天津的中学生。我做零依赖的离线工具 —— 下载、双击、就能用。</span>
+                </p>
+
+                <div class="actions">
+                    <a class="btn btn-primary" href="#projects">
+                        <span class="en">Browse projects</span>
+                        <span class="zh">看看项目</span>
+                    </a>
+                    <a class="btn" href="https://github.com/yzxhha" target="_blank" rel="noopener">
+                        <span>GitHub</span>
+                    </a>
+                    <a class="btn" href="#contact">
+                        <span class="en">Get in touch</span>
+                        <span class="zh">联系我</span>
+                    </a>
                 </div>
-                <p style="margin-top:10px;">
-                    <a href="https://github.com/yzxhha/douya-html-studio" target="_blank" rel="noopener">GitHub →</a>
-                </p>
-            </div>
 
-            <div class="card">
-                <h3>📡 douya-sdr-suite</h3>
-                <p>
-                    <span class="lang-en">SDR toolkit collection. (In development)</span>
-                    <span class="lang-zh">SDR 工具集。（开发中）</span>
-                </p>
-                <div class="badges">
-                    <span>SDR</span>
-                    <span>RTL-SDR</span>
-                    <span>WIP</span>
+                <div class="stats">
+                    <div class="stat">
+                        <b>7</b>
+                        <span class="en">Public repos</span>
+                        <span class="zh">公开仓库</span>
+                    </div>
+                    <div class="stat">
+                        <b>5</b>
+                        <span class="en">Projects</span>
+                        <span class="zh">在维护项目</span>
+                    </div>
+                    <div class="stat">
+                        <b>2</b>
+                        <span class="en">Platforms</span>
+                        <span class="zh">发布平台</span>
+                    </div>
+                    <div class="stat">
+                        <b>MIT</b>
+                        <span class="en">License</span>
+                        <span class="zh">开源协议</span>
+                    </div>
                 </div>
-                <p style="margin-top:10px;">
-                    <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank" rel="noopener">GitHub →</a>
-                </p>
             </div>
-        </div>
+        </section>
 
-        <!-- Contact -->
-        <div class="section">
-            <h2>
-                <span class="lang-en">Contact</span>
-                <span class="lang-zh">联系方式</span>
-            </h2>
-            <div class="contact-grid">
-                <a href="https://github.com/yzxhha" target="_blank" rel="noopener" class="contact-item">
-                    <span class="icon">💻</span>
-                    <span class="meta">
-                        <span class="label">GitHub</span>
-                        <span class="handle">@yzxhha</span>
-                    </span>
-                </a>
-                <a href="mailto:wangminghan8888@outlook.com" class="contact-item">
-                    <span class="icon">📧</span>
-                    <span class="meta">
-                        <span class="label">
-                            <span class="lang-en">Email</span>
-                            <span class="lang-zh">邮箱</span>
-                        </span>
-                        <span class="handle">wangminghan8888@outlook.com</span>
-                    </span>
-                </a>
-                <div class="contact-item">
-                    <span class="icon">🎵</span>
-                    <span class="meta">
-                        <span class="label">
-                            <span class="lang-en">Douyin</span>
-                            <span class="lang-zh">抖音</span>
-                        </span>
-                        <span class="handle">一只小晗晗a</span>
-                    </span>
+        <!-- ===== 关于 ===== -->
+        <section id="about">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="en">About</span>
+                        <span class="zh">关于我</span>
+                    </h2>
+                    <p>
+                        <span class="en">A short version, and what I'm building right now.</span>
+                        <span class="zh">简单介绍一下，以及最近在忙什么。</span>
+                    </p>
                 </div>
-                <a href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener" class="contact-item">
-                    <span class="icon">📺</span>
-                    <span class="meta">
-                        <span class="label">
-                            <span class="lang-en">Bilibili</span>
-                            <span class="lang-zh">哔哩哔哩</span>
-                        </span>
-                        <span class="handle">一只小晗晗啊</span>
-                    </span>
-                </a>
-                <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" rel="noopener" class="contact-item">
-                    <span class="icon">📦</span>
-                    <span class="meta">
-                        <span class="label">
-                            <span class="lang-en">Downloads</span>
-                            <span class="lang-zh">下载</span>
-                        </span>
-                        <span class="handle">Douya HTML Studio Releases</span>
-                    </span>
-                </a>
-            </div>
-        </div>
-    </div>
 
-    <footer>
-        <p>&copy; 2026 yzxhha · MIT License · <span class="lang-en">Built with zero dependencies</span><span class="lang-zh">零依赖构建</span></p>
+                <div class="about-grid">
+                    <article class="card about-text reveal">
+                        <p>
+                            <span class="en">Hi, I'm yzxhha. I'm a middle-school student from Tianjin, China, and I taught myself to code. Rather than piling up frameworks, I prefer things that “just work”: no runtime to install, no server to reach, no account to register — you download it and double-click.</span>
+                            <span class="zh">你好，我是 yzxhha，一名来自天津的中学生，编程是自学的。比起堆框架，我更喜欢做「下载就能用」的东西：不用装环境、不用连服务器、不用注册账号，双击就运行。</span>
+                        </p>
+                        <p>
+                            <span class="en">Outside of code I tinker with RTL-SDR and amateur radio (studying for my license), and build small ESP32 gadgets with screens and knobs.</span>
+                            <span class="zh">写代码之外，我折腾 RTL-SDR 和业余无线电（正在备考执照），也做带屏幕和旋钮的 ESP32 小硬件。</span>
+                        </p>
+                    </article>
+
+                    <aside class="card now-card reveal">
+                        <h3>
+                            <span class="en">Now</span>
+                            <span class="zh">最近在做</span>
+                        </h3>
+                        <ul class="now-list">
+                            <li>
+                                <span class="en">Expanding modules in the SDR suite and packaging both desktop &amp; Android builds.</span>
+                                <span class="zh">扩充豆芽SDR套件的功能模块，双端打包发布。</span>
+                            </li>
+                            <li>
+                                <span class="en">An ESP32 handheld terminal: TFT screen + rotary knob + BLE debugging.</span>
+                                <span class="zh">ESP32 掌上终端：TFT 屏、旋钮交互与 BLE 调试。</span>
+                            </li>
+                            <li>
+                                <span class="en">English docs and polish for Douya HTML Studio.</span>
+                                <span class="zh">豆芽HTML编辑器的英文文档与细节打磨。</span>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 项目 ===== -->
+        <section id="projects">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="en">Projects</span>
+                        <span class="zh">项目</span>
+                    </h2>
+                    <p>
+                        <span class="en">Open source, offline-first, no frameworks required.</span>
+                        <span class="zh">全部开源，离线优先，不依赖任何框架。</span>
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="card project reveal">
+                        <div class="top">
+                            <h3><span aria-hidden="true">🌱</span> Douya HTML Studio</h3>
+                            <span class="ver">v3.0.0</span>
+                        </div>
+                        <p>
+                            <span class="en">A drag-and-drop visual HTML editor. Assemble text, buttons and animations with the mouse, then export one self-contained .html file. Ships as a Windows desktop app and an Android app.</span>
+                            <span class="zh">拖拽式可视化 HTML 编辑器。用鼠标把文字、按钮、动效拼起来，导出单个自包含的 .html 文件。提供 Windows 桌面版和 Android 版。</span>
+                        </p>
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Tkinter</span>
+                            <span>Kotlin</span>
+                            <span>WebView</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://github.com/yzxhha/douya-html-studio" target="_blank" rel="noopener">
+                                <span class="en">Source</span>
+                                <span class="zh">源码</span>
+                                →
+                            </a>
+                            <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" rel="noopener">
+                                <span class="en">Download</span>
+                                <span class="zh">下载</span>
+                                →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="top">
+                            <h3><span aria-hidden="true">📡</span> douya-sdr-suite</h3>
+                        </div>
+                        <p>
+                            <span class="en">A cross-platform SDR toolkit: 17 modules and 8 decoder families sharing one C DSP core, with Windows and Android builds.</span>
+                            <span class="zh">跨平台 SDR 全功能套件：17 个功能模块、8 类解码器，共享同一套 C DSP 核心，Windows 与 Android 双端。</span>
+                        </p>
+                        <div class="tags">
+                            <span>C</span>
+                            <span>DSP</span>
+                            <span>RTL-SDR</span>
+                            <span>JNI</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank" rel="noopener">
+                                <span class="en">Source</span>
+                                <span class="zh">源码</span>
+                                →
+                            </a>
+                            <a href="https://github.com/yzxhha/douya-sdr-suite/releases" target="_blank" rel="noopener">
+                                <span class="en">Releases</span>
+                                <span class="zh">发布版</span>
+                                →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="top">
+                            <h3><span aria-hidden="true">🗂️</span> douya-freq-log</h3>
+                        </div>
+                        <p>
+                            <span class="en">An offline Windows desktop app for logging amateur-radio monitoring sessions — frequency, time, mode and notes in one place.</span>
+                            <span class="zh">离线 Windows 桌面程序，用来记录业余无线电监听：频率、时间、模式和笔记集中在一处。</span>
+                        </p>
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Offline</span>
+                            <span>Windows</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://github.com/yzxhha/douya-freq-log" target="_blank" rel="noopener">
+                                <span class="en">Source</span>
+                                <span class="zh">源码</span>
+                                →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="top">
+                            <h3><span aria-hidden="true">📦</span> Python packaging tool</h3>
+                        </div>
+                        <p>
+                            <span class="en">One-click packaging: turn a Python script into a runnable executable without writing a build script by hand.</span>
+                            <span class="zh">一键打包：把 Python 脚本变成可直接运行的可执行文件，不用手写构建脚本。</span>
+                        </p>
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>PyInstaller</span>
+                            <span>CLI</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://github.com/yzxhha/Fully-automatic-Python-packaging-tool" target="_blank" rel="noopener">
+                                <span class="en">Source</span>
+                                <span class="zh">源码</span>
+                                →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="top">
+                            <h3><span aria-hidden="true">🛰️</span> esp32-sdr-console</h3>
+                        </div>
+                        <p>
+                            <span class="en">An ESP32-based SDR console experiment: small screen, rotary encoder, BLE link to a host machine.</span>
+                            <span class="zh">基于 ESP32 的 SDR 控制台实验：小屏、旋转编码器，通过 BLE 与主机联动。</span>
+                        </p>
+                        <div class="tags">
+                            <span>ESP32</span>
+                            <span>Embedded</span>
+                            <span>BLE</span>
+                        </div>
+                        <div class="links">
+                            <a href="https://github.com/yzxhha/esp32-sdr-console" target="_blank" rel="noopener">
+                                <span class="en">Source</span>
+                                <span class="zh">源码</span>
+                                →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card project reveal">
+                        <div class="top">
+                            <h3>
+                                <span aria-hidden="true">🧩</span>
+                                <span class="en">More on GitHub</span>
+                                <span class="zh">更多仓库</span>
+                            </h3>
+                        </div>
+                        <p>
+                            <span class="en">Server tooling, small utilities and experiments live in the rest of my repositories.</span>
+                            <span class="zh">服务器工具、小脚本和各类实验都放在其余仓库里。</span>
+                        </p>
+                        <div class="links">
+                            <a href="https://github.com/yzxhha?tab=repositories" target="_blank" rel="noopener">
+                                <span class="en">All repositories</span>
+                                <span class="zh">全部仓库</span>
+                                →
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 技能 ===== -->
+        <section id="skills">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="en">Skills</span>
+                        <span class="zh">技能</span>
+                    </h2>
+                    <p>
+                        <span class="en">What I actually use, by layer.</span>
+                        <span class="zh">按层次分一下平时真正在用的东西。</span>
+                    </p>
+                </div>
+
+                <div class="skill-groups">
+                    <div class="card skill-group reveal">
+                        <h3>
+                            <span class="en">Languages</span>
+                            <span class="zh">语言</span>
+                            <em>Languages</em>
+                        </h3>
+                        <div class="chips">
+                            <span class="chip">Python</span>
+                            <span class="chip">Kotlin</span>
+                            <span class="chip">C</span>
+                            <span class="chip">HTML</span>
+                            <span class="chip">CSS</span>
+                            <span class="chip">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <div class="card skill-group reveal">
+                        <h3>
+                            <span class="en">Frameworks &amp; tooling</span>
+                            <span class="zh">框架与工具</span>
+                            <em>Frameworks</em>
+                        </h3>
+                        <div class="chips">
+                            <span class="chip">Tkinter</span>
+                            <span class="chip">Jetpack Compose</span>
+                            <span class="chip">JNI</span>
+                            <span class="chip">WebView</span>
+                            <span class="chip">PyInstaller</span>
+                            <span class="chip">Git</span>
+                        </div>
+                    </div>
+
+                    <div class="card skill-group reveal">
+                        <h3>
+                            <span class="en">Hardware</span>
+                            <span class="zh">硬件</span>
+                            <em>Hardware</em>
+                        </h3>
+                        <div class="chips">
+                            <span class="chip">RTL-SDR</span>
+                            <span class="chip">ESP32-S3</span>
+                            <span class="chip">ST7789 TFT</span>
+                            <span class="chip">EC11</span>
+                            <span class="chip">BLE</span>
+                        </div>
+                    </div>
+
+                    <div class="card skill-group reveal">
+                        <h3>
+                            <span class="en">Focus</span>
+                            <span class="zh">方向</span>
+                            <em>Focus</em>
+                        </h3>
+                        <div class="chips">
+                            <span class="chip">
+                                <span class="en">Visual editors</span>
+                                <span class="zh">可视化编辑器</span>
+                            </span>
+                            <span class="chip">
+                                <span class="en">DSP</span>
+                                <span class="zh">数字信号处理</span>
+                            </span>
+                            <span class="chip">
+                                <span class="en">Offline tools</span>
+                                <span class="zh">离线工具</span>
+                            </span>
+                            <span class="chip">
+                                <span class="en">Amateur radio</span>
+                                <span class="zh">业余无线电</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 联系 ===== -->
+        <section id="contact">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>
+                        <span class="en">Contact</span>
+                        <span class="zh">联系方式</span>
+                    </h2>
+                    <p>
+                        <span class="en">Email is the most reliable way to reach me.</span>
+                        <span class="zh">邮件是最稳妥的联系方式。</span>
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <a class="contact-item reveal" href="mailto:wangminghan8888@outlook.com">
+                        <span class="icon" aria-hidden="true">📧</span>
+                        <span class="meta">
+                            <span class="label">
+                                <span class="en">Email</span>
+                                <span class="zh">邮箱</span>
+                            </span>
+                            <span class="handle">wangminghan8888@outlook.com</span>
+                        </span>
+                    </a>
+
+                    <a class="contact-item reveal" href="https://github.com/yzxhha" target="_blank" rel="noopener">
+                        <span class="icon" aria-hidden="true">💻</span>
+                        <span class="meta">
+                            <span class="label">GitHub</span>
+                            <span class="handle">@yzxhha</span>
+                        </span>
+                    </a>
+
+                    <div class="contact-item reveal">
+                        <span class="icon" aria-hidden="true">🎵</span>
+                        <span class="meta">
+                            <span class="label">
+                                <span class="en">Douyin</span>
+                                <span class="zh">抖音</span>
+                            </span>
+                            <span class="handle">一只小晗晗a</span>
+                        </span>
+                    </div>
+
+                    <a class="contact-item reveal" href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener">
+                        <span class="icon" aria-hidden="true">📺</span>
+                        <span class="meta">
+                            <span class="label">
+                                <span class="en">Bilibili</span>
+                                <span class="zh">哔哩哔哩</span>
+                            </span>
+                            <span class="handle">一只小晗晗啊</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== 页脚 ===== -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>
+                &copy; 2026 yzxhha
+                <span class="sep">·</span>
+                <span class="en">Built with zero dependencies, hosted on GitHub Pages</span>
+                <span class="zh">零依赖构建 · 托管于 GitHub Pages</span>
+            </p>
+        </div>
     </footer>
 
-    <script>
-        function switchLang(lang) {
-            document.body.setAttribute('data-lang', lang);
-            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-            document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
-        }
-    </script>
+    <script src="assets/app.js" defer></script>
 </body>
 </html>
