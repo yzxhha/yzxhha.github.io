@@ -86,7 +86,7 @@
         }
         
         /* Contact */
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
         .contact-item {
             background: var(--card);
             border: 1px solid var(--border);
@@ -101,6 +101,10 @@
         }
         .contact-item:hover { border-color: var(--accent); color: var(--accent); }
         .contact-item .icon { font-size: 1.3em; }
+        .contact-item .meta { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+        .contact-item .label { font-size: 0.9em; }
+        .contact-item .handle { font-size: 0.75em; color: #8b949e; word-break: break-all; }
+        .contact-item:hover .handle { color: var(--accent); opacity: 0.85; }
         
         /* Footer */
         footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); font-size: 0.85em; color: #484f58; }
@@ -127,7 +131,7 @@
         <div class="hero">
             <h1>yzxhha</h1>
             <div class="subtitle">
-                <span class="lang-en">Student Developer & Open Source Enthusiast</span>
+                <span class="lang-en">Student Developer &amp; Open Source Enthusiast</span>
                 <span class="lang-zh">学生开发者 / 开源爱好者</span>
             </div>
             <div class="desc">
@@ -160,7 +164,7 @@
             <div class="card">
                 <h3>🌱 Douya HTML Studio</h3>
                 <p>
-                    <span class="lang-en">Offline drag-and-drop HTML page builder for Windows & Android. Zero frontend dependencies. Export single self-contained .html files.</span>
+                    <span class="lang-en">Offline drag-and-drop HTML page builder for Windows &amp; Android. Zero frontend dependencies. Export single self-contained .html files.</span>
                     <span class="lang-zh">Windows 和 Android 平台的离线拖拽式 HTML 页面构建器。零前端依赖，导出独立的 .html 文件。</span>
                 </p>
                 <div class="badges">
@@ -170,7 +174,7 @@
                     <span>Offline</span>
                 </div>
                 <p style="margin-top:10px;">
-                    <a href="https://github.com/yzxhha/douya-html-studio" target="_blank">GitHub →</a>
+                    <a href="https://github.com/yzxhha/douya-html-studio" target="_blank" rel="noopener">GitHub →</a>
                 </p>
             </div>
 
@@ -186,7 +190,7 @@
                     <span>WIP</span>
                 </div>
                 <p style="margin-top:10px;">
-                    <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank">GitHub →</a>
+                    <a href="https://github.com/yzxhha/douya-sdr-suite" target="_blank" rel="noopener">GitHub →</a>
                 </p>
             </div>
         </div>
@@ -198,23 +202,51 @@
                 <span class="lang-zh">联系方式</span>
             </h2>
             <div class="contact-grid">
-                <a href="https://github.com/yzxhha" target="_blank" class="contact-item">
+                <a href="https://github.com/yzxhha" target="_blank" rel="noopener" class="contact-item">
                     <span class="icon">💻</span>
-                    <span>GitHub</span>
+                    <span class="meta">
+                        <span class="label">GitHub</span>
+                        <span class="handle">@yzxhha</span>
+                    </span>
                 </a>
                 <a href="mailto:wangminghan8888@outlook.com" class="contact-item">
                     <span class="icon">📧</span>
-                    <span>Email</span>
+                    <span class="meta">
+                        <span class="label">
+                            <span class="lang-en">Email</span>
+                            <span class="lang-zh">邮箱</span>
+                        </span>
+                        <span class="handle">wangminghan8888@outlook.com</span>
+                    </span>
                 </a>
-                <a href="https://space.bilibili.com/" target="_blank" class="contact-item">
+                <div class="contact-item">
+                    <span class="icon">🎵</span>
+                    <span class="meta">
+                        <span class="label">
+                            <span class="lang-en">Douyin</span>
+                            <span class="lang-zh">抖音</span>
+                        </span>
+                        <span class="handle">一只小晗晗a</span>
+                    </span>
+                </div>
+                <a href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener" class="contact-item">
                     <span class="icon">📺</span>
-                    <span>Bilibili</span>
+                    <span class="meta">
+                        <span class="label">
+                            <span class="lang-en">Bilibili</span>
+                            <span class="lang-zh">哔哩哔哩</span>
+                        </span>
+                        <span class="handle">一只小晗晗啊</span>
+                    </span>
                 </a>
-                <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" class="contact-item">
+                <a href="https://github.com/yzxhha/douya-html-studio/releases" target="_blank" rel="noopener" class="contact-item">
                     <span class="icon">📦</span>
-                    <span>
-                        <span class="lang-en">Downloads</span>
-                        <span class="lang-zh">下载</span>
+                    <span class="meta">
+                        <span class="label">
+                            <span class="lang-en">Downloads</span>
+                            <span class="lang-zh">下载</span>
+                        </span>
+                        <span class="handle">Douya HTML Studio Releases</span>
                     </span>
                 </a>
             </div>
