@@ -382,8 +382,8 @@ def code_block(code):
 
 def head(title_zh, title_en, desc, canonical, depth):
     """depth：相对站点根的层级，项目详情页为 2，总览页为 1。"""
-    css = "/assets/style.css?v=6"
-    p_css = "/projects/assets/projects.css?v=7"
+    css = "/assets/style.css?v=8"
+    p_css = "/projects/assets/projects.css?v=8"
     p_js = "/projects/assets/projects.js?v=6"
     return """<!DOCTYPE html>
 <html lang="zh-CN" data-lang="zh" data-title-zh="%(tz)s" data-title-en="%(te)s">

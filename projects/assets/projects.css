@@ -3,7 +3,7 @@
    依赖 /assets/style.css 的设计令牌与共用组件：变量、reset、顶栏、
    .wrap / .btn / .card / .tags / .chip / .site-footer / 动画
    本文件只负责项目页独有的部分
-   版本：v7（2027-01 重排 · 修正正文留白 + 统一顶栏页脚）
+   版本：v8（2027-01 全比例自适应）
    ============================================================ */
 
 /* ---------- 1. 详情页：头部 ---------- */
@@ -143,6 +143,14 @@
     /* 同时带 .wrap：保留左右留白，只覆盖上下间距 */
     padding: clamp(30px, 5vw, 56px) clamp(18px, 4vw, 28px) clamp(40px, 6vw, 70px);
     align-items: start;
+}
+
+/* 子元素允许收缩：长单词、代码、链接不会把栅格撑宽 */
+.p-main,
+.p-side,
+.p-card,
+.p-main > * {
+    min-width: 0;
 }
 
 .p-main h2 {
@@ -553,7 +561,8 @@
 @media (max-width: 960px) {
     .hero-grid,
     .p-body {
-        grid-template-columns: 1fr;
+        /* 用 minmax(0,1fr)：单列也不能被长单词/代码撑出最小宽度 */
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .hero-cover {
@@ -598,5 +607,42 @@
 
     .meta-list div {
         grid-template-columns: 66px 1fr;
+    }
+}
+
+/* 极窄屏（320–480）：再收一档间距与字号，标题不顶格 */
+@media (max-width: 480px) {
+    .p-body {
+        padding-left: 14px;
+        padding-right: 14px;
+        gap: 26px;
+    }
+
+    .p-main h2 {
+        font-size: 0.98rem;
+        padding-left: 12px;
+    }
+
+    .p-main p,
+    .feat li,
+    .steps li {
+        font-size: 0.9rem;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(1.35rem, 7vw, 1.7rem);
+    }
+
+    .p-tagline {
+        font-size: 0.9rem;
+    }
+
+    .code-block {
+        padding: 12px 13px;
+        font-size: 0.72rem;
+    }
+
+    .meta-list div {
+        grid-template-columns: 62px 1fr;
     }
 }
