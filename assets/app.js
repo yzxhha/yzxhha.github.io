@@ -93,13 +93,17 @@
 
     /* ---------- 3. 入场动画 ---------- */
     var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!('IntersectionObserver' in window) || !revealItems.length) {
+    if (!('IntersectionObserver' in window) || !revealItems.length || reduceMotion) {
         revealItems.forEach(function (item) {
             item.classList.add('is-visible');
         });
         return;
     }
+
+    /* 先挂标记再启用隐藏样式，脚本出错也不会留下空白区块 */
+    root.classList.add('has-reveal');
 
     var revealer = new IntersectionObserver(
         function (entries) {
@@ -120,4 +124,11 @@
     revealItems.forEach(function (item) {
         revealer.observe(item);
     });
+
+    /* 兜底：无论观察器是否触发，几秒后内容都必须可见 */
+    window.setTimeout(function () {
+        revealItems.forEach(function (item) {
+            item.classList.add('is-visible');
+        });
+    }, 2600);
 })();

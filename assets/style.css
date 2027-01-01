@@ -552,13 +552,14 @@ section {
 }
 
 /* ---------- 10. 入场动画 ---------- */
-.reveal {
+/* 只有 JS 正常运行时才隐藏内容，避免脚本失效导致整页空白 */
+.has-reveal .reveal {
     opacity: 0;
     transform: translateY(14px);
     transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
-.reveal.is-visible {
+.has-reveal .reveal.is-visible {
     opacity: 1;
     transform: none;
 }
