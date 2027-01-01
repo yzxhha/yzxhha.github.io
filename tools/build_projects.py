@@ -6,10 +6,12 @@
 输出：projects/index.html 与 projects/<slug>/index.html
 内容（版本号、许可、下载地址）取自各仓库的 README 与 Releases，改动后重跑即可。
 """
+import datetime
 import html
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+YEAR = datetime.date.today().year
 SITE = "https://yzxhha.github.io"
 GH = "https://github.com/yzxhha"
 
@@ -381,8 +383,8 @@ def code_block(code):
 def head(title_zh, title_en, desc, canonical, depth):
     """depth：相对站点根的层级，项目详情页为 2，总览页为 1。"""
     css = "/assets/style.css?v=4"
-    p_css = "/projects/assets/projects.css?v=1"
-    p_js = "/projects/assets/projects.js?v=1"
+    p_css = "/projects/assets/projects.css?v=2"
+    p_js = "/projects/assets/projects.js?v=2"
     return """<!DOCTYPE html>
 <html lang="zh-CN" data-lang="zh" data-title-zh="%(tz)s" data-title-en="%(te)s">
 <head>
@@ -455,7 +457,7 @@ def foot():
         </div>
     </footer>
 
-    <script src="/projects/assets/projects.js?v=1" defer></script>
+    <script src="/projects/assets/projects.js?v=2" defer></script>
 </body>
 </html>
 """
@@ -756,13 +758,19 @@ def render_index():
     return head(title_zh, title_en, desc, canonical, 1) + body + foot()
 
 
+def write_page(path, text):
+    """写入页面，并把页脚版权年份换成当前年份。"""
+    text = text.replace("&copy; 2026 yzxhha", "&copy; <span data-year>%d</span> yzxhha" % YEAR)
+    path.write_text(text, encoding="utf-8")
+
+
 def main():
     out = ROOT / "projects"
-    (out / "index.html").write_text(render_index(), encoding="utf-8")
+    write_page(out / "index.html", render_index())
     for p in PROJECTS:
         d = out / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(render_detail(p), encoding="utf-8")
+        write_page(d / "index.html", render_detail(p))
     print("生成 %d 个项目页 + 1 个总览页" % len(PROJECTS))
 
 

@@ -47,3 +47,15 @@
         });
     }
 })();
+
+/* 页脚版权年份跟随当前年份 */
+(function () {
+    var nodes = document.querySelectorAll('[data-year]');
+    if (!nodes.length) {
+        return;
+    }
+    var year = String(new Date().getFullYear());
+    Array.prototype.forEach.call(nodes, function (node) {
+        node.textContent = year;
+    });
+})();
