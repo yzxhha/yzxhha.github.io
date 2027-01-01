@@ -7,8 +7,9 @@
 
     <meta name="description" content="yzxhha 的个人主页：来自天津的学生开发者，做零依赖的离线工具 —— 豆芽HTML编辑器、豆芽SDR套件、ESP32 小硬件。">
     <meta name="author" content="yzxhha">
-    <meta name="theme-color" content="#070a0f">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://yzxhha.dpdns.org/">
 
     <!-- 社交分享 -->
@@ -31,8 +32,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <link rel="preload" href="assets/style.css?v=8" as="style">
-    <link rel="stylesheet" href="assets/style.css?v=8">
+    <link rel="preload" href="assets/style.css?v=9" as="style">
+    <link rel="stylesheet" href="assets/style.css?v=9">
 
     <script type="application/ld+json">
     {
@@ -88,10 +89,9 @@
         <section class="hero" id="top">
             <div class="wrap hero-grid">
                 <div class="hero-copy">
-                    <p class="pill">
-                        <span class="pill-dot" aria-hidden="true"></span>
-                        <span class="zh">在维护 5 个项目 · 全部 MIT</span>
-                        <span class="en">5 projects in maintenance · all MIT</span>
+                    <p class="kicker">
+                        <span class="zh">个人主页 · 在维护 6 个开源项目</span>
+                        <span class="en">Personal site · 6 open-source projects</span>
                     </p>
 
                     <h1>yzxhha</h1>
@@ -108,16 +108,16 @@
 
                     <div class="actions">
                         <a class="btn btn-primary" href="#projects">
-                            <span class="zh">看看项目</span>
-                            <span class="en">Browse projects</span>
+                            <span class="zh">浏览项目</span>
+                            <span class="en">View projects</span>
                         </a>
                         <a class="btn" href="/projects/">
                             <span class="zh">项目总览</span>
                             <span class="en">All projects</span>
                         </a>
                         <a class="btn btn-ghost" href="mailto:wangminghan8888@outlook.com">
-                            <span class="zh">写信给我</span>
-                            <span class="en">Email me</span>
+                            <span class="zh">邮件联系</span>
+                            <span class="en">Get in touch</span>
                         </a>
                     </div>
 
@@ -137,27 +137,30 @@
                     </ul>
                 </div>
 
-                <aside class="console" aria-label="快速了解 / Quick facts">
-                    <div class="console-bar">
-                        <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
-                        <em>yzxhha — zsh</em>
-                    </div>
-                    <pre><code><span class="c">$</span> whoami
-yzxhha — 学生开发者 / 开源爱好者
-
-<span class="c">$</span> pwd
-Tianjin, China
-
-<span class="c">$</span> ls projects/
-douya-html-studio/      douya-sdr-suite/
-douya-freq-log/         esp32-sdr-console/
-python-packaging-tool/  drosophila-brain-cells-ai/
-
-<span class="c">$</span> cat motto.txt
-零依赖 · 离线优先 · MIT</code></pre>
-                    <p class="console-note">
-                        <span class="zh">这些项目都在 GitHub 上开源，下载即可离线运行。</span>
-                        <span class="en">All of it is open source on GitHub and runs offline once downloaded.</span>
+                <aside class="factsheet" aria-label="站点资料 / Site facts">
+                    <h2>
+                        <span class="zh">站点资料</span><span class="en">Site facts</span>
+                        <span>2027</span>
+                    </h2>
+                    <dl>
+                        <dt><span class="zh">身份</span><span class="en">Role</span></dt>
+                        <dd><span class="zh">学生开发者 / 开源爱好者</span><span class="en">Student developer &amp; open source enthusiast</span></dd>
+                        <dt><span class="zh">所在地</span><span class="en">Based in</span></dt>
+                        <dd><span class="zh">中国天津</span><span class="en">Tianjin, China</span></dd>
+                        <dt><span class="zh">方向</span><span class="en">Focus</span></dt>
+                        <dd><span class="zh">离线桌面工具 · 数字信号处理 · 嵌入式</span><span class="en">Offline desktop tools · DSP · embedded</span></dd>
+                        <dt><span class="zh">协议</span><span class="en">Licence</span></dt>
+                        <dd>MIT</dd>
+                        <dt><span class="zh">平台</span><span class="en">Platforms</span></dt>
+                        <dd>Windows · Android · ESP32</dd>
+                        <dt><span class="zh">技术栈</span><span class="en">Stack</span></dt>
+                        <dd>Python · Kotlin · C · 原生 HTML/CSS/JS</dd>
+                        <dt><span class="zh">托管</span><span class="en">Hosted on</span></dt>
+                        <dd>Cloudflare Pages · 零依赖静态站</dd>
+                    </dl>
+                    <p class="factsheet-foot">
+                        <span class="zh">所有项目都在 GitHub 上开源，下载后可直接离线运行。</span>
+                        <span class="en">Everything is open source on GitHub and runs offline once downloaded.</span>
                     </p>
                 </aside>
             </div>
@@ -191,10 +194,10 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                 <div class="sec-head">
                     <span class="sec-no">01</span>
                     <div class="sec-copy">
-                        <h2><span class="zh">先看这两个</span><span class="en">Start here</span></h2>
+                        <h2><span class="zh">重点作品</span><span class="en">Selected work</span></h2>
                         <p>
-                            <span class="zh">两个从零写到发布的项目：一个编辑器，一个信号套件。</span>
-                            <span class="en">Two projects taken from scratch to release: an editor and a signal suite.</span>
+                            <span class="zh">两个从零写到发布的项目：一个桌面编辑器，一个跨平台信号套件。</span>
+                            <span class="en">Two projects carried from first commit to release: a desktop editor and a cross-platform signal suite.</span>
                         </p>
                     </div>
                 </div>
@@ -230,7 +233,9 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                     <article class="feature reveal">
                         <div class="feature-media">
                             <div class="art tone-purple" aria-hidden="true">
-                                <span class="art-glyph">📡</span>
+                                <span class="art-top">SDR · 频谱 / 瀑布 / 解调</span>
+                                <span class="art-plot"></span>
+                                <span class="art-glyph">SDR</span>
                                 <span class="art-cap">17 modules · 8 decoders</span>
                             </div>
                             <span class="badge-float">v1.0.1</span>
@@ -280,7 +285,6 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                 <div class="projects-grid">
                     <article class="card project reveal">
                         <div class="cover tone-blue">
-                            <span class="glyph" aria-hidden="true">🌱</span>
                             <span class="ver">v5.0.0</span>
                         </div>
                         <div class="project-body">
@@ -301,7 +305,6 @@ python-packaging-tool/  drosophila-brain-cells-ai/
 
                     <article class="card project reveal">
                         <div class="cover tone-purple">
-                            <span class="glyph" aria-hidden="true">📡</span>
                             <span class="ver">v1.0.1</span>
                         </div>
                         <div class="project-body">
@@ -322,7 +325,6 @@ python-packaging-tool/  drosophila-brain-cells-ai/
 
                     <article class="card project reveal">
                         <div class="cover tone-teal">
-                            <span class="glyph" aria-hidden="true">🗂️</span>
                             <span class="ver">v1.0.0</span>
                         </div>
                         <div class="project-body">
@@ -343,7 +345,6 @@ python-packaging-tool/  drosophila-brain-cells-ai/
 
                     <article class="card project reveal">
                         <div class="cover tone-slate">
-                            <span class="glyph" aria-hidden="true">🛰️</span>
                             <span class="ver">v0.2.0</span>
                         </div>
                         <div class="project-body">
@@ -364,7 +365,6 @@ python-packaging-tool/  drosophila-brain-cells-ai/
 
                     <article class="card project reveal">
                         <div class="cover tone-amber">
-                            <span class="glyph" aria-hidden="true">📦</span>
                         </div>
                         <div class="project-body">
                             <h3><a href="/projects/python-packaging-tool/">Python packaging tool</a></h3>
@@ -384,7 +384,6 @@ python-packaging-tool/  drosophila-brain-cells-ai/
 
                     <article class="card project reveal">
                         <div class="cover tone-ghost">
-                            <span class="glyph" aria-hidden="true">🧠</span>
                         </div>
                         <div class="project-body">
                             <h3><a href="/projects/drosophila-brain-cells-ai/">Drosophila Brain Cell AI</a></h3>
@@ -401,6 +400,71 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                             </div>
                         </div>
                     </article>
+                </div>
+                <div class="index-table-wrap">
+                    <table class="index-table">
+                        <caption><span class="zh">项目索引</span><span class="en">Project index</span> · 2027</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">No.</th>
+                                <th scope="col"><span class="zh">项目</span><span class="en">Project</span></th>
+                                <th scope="col"><span class="zh">平台</span><span class="en">Platform</span></th>
+                                <th scope="col"><span class="zh">版本</span><span class="en">Version</span></th>
+                                <th scope="col"><span class="zh">协议</span><span class="en">Licence</span></th>
+                                <th scope="col"><span class="zh">入口</span><span class="en">Link</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono" data-label="编号" data-label-en="No.">01</td>
+                                <td class="name" data-label="项目" data-label-en="Project"><a href="/projects/douya-html-studio/">Douya HTML Studio</a></td>
+                                <td data-label="平台" data-label-en="Platform">Windows 10/11 · Android 7.0+</td>
+                                <td class="ver" data-label="版本" data-label-en="Version">v5.0.0</td>
+                                <td class="mono" data-label="协议" data-label-en="Licence">MIT</td>
+                                <td data-label="入口" data-label-en="Link"><a href="/projects/douya-html-studio/"><span class="zh">详情</span><span class="en">Details</span> →</a></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" data-label="编号" data-label-en="No.">02</td>
+                                <td class="name" data-label="项目" data-label-en="Project"><a href="/projects/douya-sdr-suite/">douya-sdr-suite</a></td>
+                                <td data-label="平台" data-label-en="Platform">Windows · Android</td>
+                                <td class="ver" data-label="版本" data-label-en="Version">v1.0.1</td>
+                                <td class="mono" data-label="协议" data-label-en="Licence">MIT</td>
+                                <td data-label="入口" data-label-en="Link"><a href="/projects/douya-sdr-suite/"><span class="zh">详情</span><span class="en">Details</span> →</a></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" data-label="编号" data-label-en="No.">03</td>
+                                <td class="name" data-label="项目" data-label-en="Project"><a href="/projects/douya-freq-log/">douya-freq-log</a></td>
+                                <td data-label="平台" data-label-en="Platform">Windows</td>
+                                <td class="ver" data-label="版本" data-label-en="Version">v1.0.0</td>
+                                <td class="mono" data-label="协议" data-label-en="Licence">MIT</td>
+                                <td data-label="入口" data-label-en="Link"><a href="/projects/douya-freq-log/"><span class="zh">详情</span><span class="en">Details</span> →</a></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" data-label="编号" data-label-en="No.">04</td>
+                                <td class="name" data-label="项目" data-label-en="Project"><a href="/projects/esp32-sdr-console/">esp32-sdr-console</a></td>
+                                <td data-label="平台" data-label-en="Platform">ESP32-S3</td>
+                                <td class="ver" data-label="版本" data-label-en="Version">v0.2.0</td>
+                                <td class="mono" data-label="协议" data-label-en="Licence">MIT</td>
+                                <td data-label="入口" data-label-en="Link"><a href="/projects/esp32-sdr-console/"><span class="zh">详情</span><span class="en">Details</span> →</a></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" data-label="编号" data-label-en="No.">05</td>
+                                <td class="name" data-label="项目" data-label-en="Project"><a href="/projects/python-packaging-tool/">Python packaging tool</a></td>
+                                <td data-label="平台" data-label-en="Platform">Windows · macOS · Linux</td>
+                                <td class="ver" data-label="版本" data-label-en="Version">—</td>
+                                <td class="mono" data-label="协议" data-label-en="Licence">MIT</td>
+                                <td data-label="入口" data-label-en="Link"><a href="/projects/python-packaging-tool/"><span class="zh">详情</span><span class="en">Details</span> →</a></td>
+                            </tr>
+                            <tr>
+                                <td class="mono" data-label="编号" data-label-en="No.">06</td>
+                                <td class="name" data-label="项目" data-label-en="Project"><a href="/projects/drosophila-brain-cells-ai/">Drosophila Brain Cell AI</a></td>
+                                <td data-label="平台" data-label-en="Platform">Windows · macOS · Linux</td>
+                                <td class="ver" data-label="版本" data-label-en="Version">—</td>
+                                <td class="mono" data-label="协议" data-label-en="Licence">MIT</td>
+                                <td data-label="入口" data-label-en="Link"><a href="/projects/drosophila-brain-cells-ai/"><span class="zh">详情</span><span class="en">Details</span> →</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
@@ -552,10 +616,10 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                     <li class="reveal">
                         <time>2027-01</time>
                         <div>
-                            <h4><span class="zh">新版面 + 新域名</span><span class="en">New layout, new domain</span></h4>
+                            <h4><span class="zh">正式版式改版</span><span class="en">Formal layout, rebuilt</span></h4>
                             <p>
-                                <span class="zh">全站重排：首屏改成两栏，项目分「精选 / 全部」两层，新增数据条、常见问题与三栏页脚；站点迁到 Cloudflare Pages，启用 yzxhha.dpdns.org 与 HTTPS。</span>
-                                <span class="en">Full re-layout: a two-column hero, projects split into featured and all, plus a stats strip, a FAQ and a three-column footer; the site moved to Cloudflare Pages on yzxhha.dpdns.org with HTTPS.</span>
+                                <span class="zh">全站改为白底、深蓝主色的正式版式：等宽编号、发丝线分区、项目索引表与站点资料卡取代了原来的终端卡片与图标；同时补上安全响应头、强制 HTTPS 与限速规则。</span>
+                                <span class="en">Rebuilt on a formal light layout with navy accents: monospace numbering, hairline rules, a project index table and a site-facts panel replace the old terminal card and icons; security headers, enforced HTTPS and a rate-limiting rule were added as well.</span>
                             </p>
                         </div>
                     </li>
@@ -676,7 +740,7 @@ python-packaging-tool/  drosophila-brain-cells-ai/
 
                 <div class="contact-grid">
                     <a class="contact-item reveal" href="mailto:wangminghan8888@outlook.com">
-                        <span class="icon" aria-hidden="true">📧</span>
+                        <span class="icon" aria-hidden="true">邮</span>
                         <span class="meta">
                             <span class="label"><span class="zh">邮箱</span><span class="en">Email</span></span>
                             <span class="handle">wangminghan8888@outlook.com</span>
@@ -684,7 +748,7 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                     </a>
 
                     <a class="contact-item reveal" href="https://github.com/yzxhha" target="_blank" rel="noopener">
-                        <span class="icon" aria-hidden="true">💻</span>
+                        <span class="icon" aria-hidden="true">GH</span>
                         <span class="meta">
                             <span class="label">GitHub</span>
                             <span class="handle">@yzxhha</span>
@@ -692,7 +756,7 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                     </a>
 
                     <div class="contact-item reveal">
-                        <span class="icon" aria-hidden="true">🎵</span>
+                        <span class="icon" aria-hidden="true">DY</span>
                         <span class="meta">
                             <span class="label"><span class="zh">抖音</span><span class="en">Douyin</span></span>
                             <span class="handle">一只小晗晗a</span>
@@ -700,7 +764,7 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                     </div>
 
                     <a class="contact-item reveal" href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener">
-                        <span class="icon" aria-hidden="true">📺</span>
+                        <span class="icon" aria-hidden="true">B</span>
                         <span class="meta">
                             <span class="label"><span class="zh">哔哩哔哩</span><span class="en">Bilibili</span></span>
                             <span class="handle">一只小晗晗啊</span>
@@ -752,6 +816,14 @@ python-packaging-tool/  drosophila-brain-cells-ai/
                 </div>
             </div>
 
+            <div class="footer-meta">
+                <span><span class="zh">站点</span><span class="en">Site</span> <b>yzxhha.dpdns.org</b></span>
+                <span><span class="zh">托管</span><span class="en">Hosted</span> <b>Cloudflare Pages</b></span>
+                <span><span class="zh">协议</span><span class="en">Licence</span> <b>MIT</b></span>
+                <span><span class="zh">构建</span><span class="en">Build</span> <b><span class="zh">零依赖静态站</span><span class="en">zero-dependency static</span></b></span>
+                <span><span class="zh">更新</span><span class="en">Updated</span> <b>2027-01-01</b></span>
+            </div>
+
             <div class="footer-bottom">
                 <p>
                     &copy; <span data-year>2027</span> yzxhha
@@ -772,6 +844,6 @@ python-packaging-tool/  drosophila-brain-cells-ai/
 
     <button class="to-top" id="toTop" type="button" aria-label="回到顶部 / Back to top">↑</button>
 
-    <script src="assets/app.js?v=6" defer></script>
+    <script src="assets/app.js?v=7" defer></script>
 </body>
 </html>

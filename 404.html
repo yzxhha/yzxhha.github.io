@@ -6,12 +6,13 @@
     <title>404 · 页面走丢了</title>
     <meta name="description" content="这个页面不存在，回到 yzxhha 的主页看看项目。">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#070a0f">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/assets/style.css?v=8">
+    <link rel="stylesheet" href="/assets/style.css?v=9">
     <style>
         .notfound {
             min-height: 100vh;
@@ -30,11 +31,9 @@
             font-size: clamp(3rem, 12vw, 5.4rem);
             font-weight: 800;
             line-height: 1;
-            letter-spacing: 3px;
-            background: linear-gradient(180deg, #ffffff 10%, #4aa8ff 90%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            letter-spacing: 6px;
+            color: var(--accent);
+            opacity: 0.9;
         }
 
         .nf-card h1 {

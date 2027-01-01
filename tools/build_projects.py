@@ -21,7 +21,7 @@ PROJECTS = [
         "slug": "douya-html-studio",
         "name": "Douya HTML Studio",
         "sub": "豆芽HTML编辑器",
-        "emoji": "🌱",
+        "mono": "HS",
         "tone": "blue",
         "version": "v5.0.0",
         "license": "MIT",
@@ -95,7 +95,7 @@ PROJECTS = [
         "slug": "douya-sdr-suite",
         "name": "douya-sdr-suite",
         "sub": "豆芽SDR套件",
-        "emoji": "📡",
+        "mono": "SS",
         "tone": "purple",
         "version": "v1.0.1",
         "license": "MIT",
@@ -161,7 +161,7 @@ PROJECTS = [
         "slug": "esp32-sdr-console",
         "name": "ESP32 SDR Console",
         "sub": "ESP32 调谐控制台",
-        "emoji": "🛰️",
+        "mono": "ES",
         "tone": "slate",
         "version": "v0.2.0",
         "license": "MIT",
@@ -206,7 +206,7 @@ PROJECTS = [
         "slug": "douya-freq-log",
         "name": "Douya Frequency Log",
         "sub": "豆芽守听日志",
-        "emoji": "🗂️",
+        "mono": "FL",
         "tone": "teal",
         "version": "v1.0.0",
         "license": "MIT",
@@ -249,7 +249,7 @@ PROJECTS = [
         "slug": "python-packaging-tool",
         "name": "Fully automatic Python packaging tool",
         "sub": "Python 打包工作台",
-        "emoji": "📦",
+        "mono": "PT",
         "tone": "amber",
         "version": "",
         "license": "",
@@ -294,7 +294,7 @@ PROJECTS = [
         "slug": "drosophila-brain-cells-ai",
         "name": "Drosophila Brain Cell AI",
         "sub": "果蝇脑细胞 AI",
-        "emoji": "🧠",
+        "mono": "BA",
         "tone": "ghost",
         "version": "",
         "license": "MIT",
@@ -382,8 +382,8 @@ def code_block(code):
 
 def head(title_zh, title_en, desc, canonical, depth):
     """depth：相对站点根的层级，项目详情页为 2，总览页为 1。"""
-    css = "/assets/style.css?v=8"
-    p_css = "/projects/assets/projects.css?v=8"
+    css = "/assets/style.css?v=9"
+    p_css = "/projects/assets/projects.css?v=9"
     p_js = "/projects/assets/projects.js?v=6"
     return """<!DOCTYPE html>
 <html lang="zh-CN" data-lang="zh" data-title-zh="%(tz)s" data-title-en="%(te)s">
@@ -394,8 +394,9 @@ def head(title_zh, title_en, desc, canonical, depth):
 
     <meta name="description" content="%(desc)s">
     <meta name="author" content="yzxhha">
-    <meta name="theme-color" content="#070a0f">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="%(canonical)s">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="yzxhha">
@@ -487,6 +488,14 @@ def foot():
                 </div>
             </div>
 
+            <div class="footer-meta">
+                <span><span class="zh">站点</span><span class="en">Site</span> <b>yzxhha.dpdns.org</b></span>
+                <span><span class="zh">托管</span><span class="en">Hosted</span> <b>Cloudflare Pages</b></span>
+                <span><span class="zh">协议</span><span class="en">Licence</span> <b>MIT</b></span>
+                <span><span class="zh">构建</span><span class="en">Build</span> <b><span class="zh">零依赖静态站</span><span class="en">zero-dependency static</span></b></span>
+                <span><span class="zh">更新</span><span class="en">Updated</span> <b>{YEAR}-01-01</b></span>
+            </div>
+
             <div class="footer-bottom">
                 <p>
                     &copy; {YEAR} yzxhha
@@ -522,7 +531,7 @@ def hero_cover(project):
     return """<div class="hero-cover"><div class="cover-art tone-%s">
         <span class="big" aria-hidden="true">%s</span>
         <span class="cap">%s</span>
-    </div></div>""" % (project["tone"], project["emoji"], esc(project["name"]))
+    </div></div>""" % (project["tone"], project["mono"], esc(project["name"]))
 
 
 def render_detail(p):
@@ -717,7 +726,7 @@ def render_detail(p):
         </section>
     </main>
 """ % {
-        "emoji": p["emoji"],
+        "emoji": p["mono"],
         "name": esc(p["name"]),
         "tagline": bilingual(p["tagline_zh"], p["tagline_en"]),
         "badges": "\n                            ".join(badges),
@@ -766,7 +775,7 @@ def render_index():
             </article>"""
             % (
                 p["tone"],
-                p["emoji"],
+                p["mono"],
                 p["slug"],
                 esc(p["name"]),
                 esc(p["tagline_en"]),

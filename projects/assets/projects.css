@@ -3,7 +3,7 @@
    依赖 /assets/style.css 的设计令牌与共用组件：变量、reset、顶栏、
    .wrap / .btn / .card / .tags / .chip / .site-footer / 动画
    本文件只负责项目页独有的部分
-   版本：v8（2027-01 全比例自适应）
+   版本：v9（2027-01 正式版式改版，全比例自适应）
    ============================================================ */
 
 /* ---------- 1. 详情页：头部 ---------- */
@@ -41,8 +41,15 @@
 }
 
 .hero-copy h1 .ico {
-    font-size: 0.82em;
-    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
+    font-family: var(--mono);
+    font-size: 0.5em;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 4px;
+    padding: 3px 9px;
 }
 
 .p-tagline {
@@ -61,9 +68,9 @@
 
 .badge {
     font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--ink);
-    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.68rem;
+    color: var(--ink-dim);
+    background: var(--bg-soft);
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 2px 10px;
@@ -71,7 +78,7 @@
 
 .badge.is-version {
     color: var(--accent);
-    border-color: rgba(74, 168, 255, 0.4);
+    border-color: var(--accent-line);
     background: var(--accent-soft);
 }
 
@@ -107,10 +114,10 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 24px 24px;
-    opacity: 0.35;
+    background-image: linear-gradient(var(--accent-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--accent-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.18;
     pointer-events: none;
 }
 
@@ -125,14 +132,20 @@
 }
 
 .cover-art .big {
-    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    font-family: var(--mono);
+    font-size: clamp(1.8rem, 4.4vw, 2.6rem);
+    letter-spacing: 3px;
+    color: var(--tone-ink, var(--accent));
+    opacity: 0.85;
 }
 
 .cover-art .cap {
     font-family: var(--mono);
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    color: var(--tone-ink, var(--ink-faint));
+    opacity: 0.7;
 }
 
 /* ---------- 2. 详情页：正文 ---------- */
@@ -168,8 +181,8 @@
     top: 0.34em;
     width: 3px;
     height: 1em;
-    border-radius: 2px;
-    background: linear-gradient(180deg, var(--accent), var(--violet));
+    border-radius: 1px;
+    background: var(--accent);
 }
 
 .p-main h2:first-of-type {
@@ -257,13 +270,13 @@
 .code-block {
     margin: 14px 0;
     padding: 16px 18px;
-    background: #060a10;
+    background: var(--bg-soft);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     overflow-x: auto;
-    font-size: 0.79rem;
-    line-height: 1.9;
-    color: #b7c8d9;
+    font-size: 0.78rem;
+    line-height: 1.95;
+    color: var(--ink);
     white-space: pre;
 }
 
@@ -379,7 +392,7 @@
 }
 
 .other-list a:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--accent-soft);
     color: var(--ink-bright);
     opacity: 1;
 }
@@ -475,8 +488,7 @@
 
 .p-card:hover {
     border-color: var(--line-2);
-    background: var(--panel-2);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
 }
 
 .p-card-top {
@@ -491,9 +503,12 @@
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    border-radius: 11px;
-    font-size: 1.15rem;
-    border: 1px solid var(--line-2);
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.8px;
+    color: var(--tone-ink, var(--accent));
+    border: 1px solid color-mix(in srgb, var(--tone-ink, var(--accent)) 26%, transparent);
 }
 
 .p-card h2 {
