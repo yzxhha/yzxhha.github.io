@@ -73,51 +73,6 @@
     }
 }
 
-/* 深色系统偏好：同一套结构，只换令牌 */
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;
-
-        --bg: #0d1117;
-        --bg-soft: #11161d;
-        --bg-tint: #0f141a;
-        --panel: #11161d;
-        --panel-2: #161c24;
-        --line: #232b35;
-        --line-2: #323c48;
-
-        --ink: #d8dee7;
-        --ink-dim: #a2adba;
-        --ink-faint: #7d8895;
-        --ink-bright: #f3f6fa;
-
-        --accent: #7fb0e8;
-        --accent-hover: #9cc4f2;
-        --accent-ink: #0b1220;
-        --accent-soft: rgba(127, 176, 232, 0.12);
-        --accent-line: rgba(127, 176, 232, 0.32);
-
-        --green: #4fb47a;
-        --amber: #d2a04a;
-        --violet: #9d8cd6;
-
-        --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -20px rgba(0, 0, 0, 0.8);
-
-        --tone-blue-bg: #131e2c;
-        --tone-blue-ink: #a8c4e6;
-        --tone-purple-bg: #1c1729;
-        --tone-purple-ink: #bfaee4;
-        --tone-teal-bg: #10241f;
-        --tone-teal-ink: #8fc7b7;
-        --tone-amber-bg: #241b0e;
-        --tone-amber-ink: #d6b078;
-        --tone-slate-bg: #161d26;
-        --tone-slate-ink: #a5b3c3;
-        --tone-ghost-bg: #161a1f;
-        --tone-ghost-ink: #a7aeb8;
-    }
-}
-
 /* ---------- 2. 基础 ---------- */
 *,
 *::before,
