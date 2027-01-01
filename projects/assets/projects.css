@@ -3,7 +3,7 @@
    依赖 /assets/style.css 的设计令牌与共用组件：变量、reset、顶栏、
    .wrap / .btn / .card / .tags / .chip / .site-footer / 动画
    本文件只负责项目页独有的部分
-   版本：v6（2027-01 重排）
+   版本：v7（2027-01 重排 · 修正正文留白 + 统一顶栏页脚）
    ============================================================ */
 
 /* ---------- 1. 详情页：头部 ---------- */
@@ -140,7 +140,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 308px);
     gap: clamp(22px, 4vw, 44px);
-    padding: clamp(30px, 5vw, 56px) 0 clamp(40px, 6vw, 70px);
+    /* 同时带 .wrap：保留左右留白，只覆盖上下间距 */
+    padding: clamp(30px, 5vw, 56px) clamp(18px, 4vw, 28px) clamp(40px, 6vw, 70px);
     align-items: start;
 }
 
