@@ -82,7 +82,7 @@ HERO = HERO.replace(
     '                            <span class="zh">邮件联系</span>\n'
     '                            <span class="en">Get in touch</span>\n'
     '                        </a>',
-    '<a class="btn btn-ghost" href="/contact.html">\n'
+    '<a class="btn btn-ghost" href="/contact">\n'
     '                            <span class="zh">邮件联系</span>\n'
     '                            <span class="en">Get in touch</span>\n'
     '                        </a>')
@@ -97,13 +97,13 @@ ZIP_BTN = """
 HERO = HERO.replace('''<a class="btn" href="/projects/">
                             <span class="zh">项目总览</span>
                             <span class="en">All projects</span>
-                        </a>''', '''<a class="btn" href="/projects.html">
+                        </a>''', '''<a class="btn" href="/projects">
                             <span class="zh">项目总览</span>
                             <span class="en">All projects</span>
                         </a>''' + ZIP_BTN)
 
 # 2.4 首屏「浏览项目」指向新项目页
-HERO = HERO.replace('<a class="btn btn-primary" href="#projects">', '<a class="btn btn-primary" href="/projects.html">')
+HERO = HERO.replace('<a class="btn btn-primary" href="#projects">', '<a class="btn btn-primary" href="/projects">')
 
 # 2.5 数据条：数字滚动需要 data-count
 STATS = STATS.replace("<b>6</b>", '<b data-count="6">6</b>')
@@ -160,19 +160,19 @@ PROJECTS = "".join(out)
 
 # 项目页里的「项目总览」按钮改成「返回首页」
 PROJECTS = PROJECTS.replace('''<a class="sec-more" href="/projects/">
-                        <span class="zh">项目总览</span><span class="en">Overview</span> →''', '''<a class="sec-more" href="/index.html">
+                        <span class="zh">项目总览</span><span class="en">Overview</span> →''', '''<a class="sec-more" href="/">
                         <span class="zh">返回首页</span><span class="en">Home</span> →''')
 
 # ---------------------------------------------------------------- 3. 公共片段
 AVATAR = '<img src="/assets/avatar.png" alt="yzxhha 的 GitHub 头像" width="36" height="36">'
 
 NAV_ITEMS = [
-    ("/index.html", "首页", "Home"),
-    ("/projects.html", "项目", "Projects"),
-    ("/about.html", "关于", "About"),
-    ("/skills.html", "技能", "Skills"),
-    ("/log.html", "记录", "Log"),
-    ("/contact.html", "联系", "Contact"),
+    ("/", "首页", "Home"),
+    ("/projects", "项目", "Projects"),
+    ("/about", "关于", "About"),
+    ("/skills", "技能", "Skills"),
+    ("/log", "记录", "Log"),
+    ("/contact", "联系", "Contact"),
 ]
 
 
@@ -185,7 +185,7 @@ def header_html():
     nav = "\n                ".join(parts)
     return """    <header class="site-header">
         <div class="wrap header-inner">
-            <a class="brand" href="/index.html" aria-label="返回首页">
+            <a class="brand" href="/" aria-label="返回首页">
                 <span class="brand-avatar" aria-hidden="true">""" + AVATAR + """</span>
                 <span class="brand-name">yzxhha</span>
             </a>
@@ -216,7 +216,7 @@ FOOTER = """    <footer class="site-footer">
             <hr class="ornament ornament--footer" aria-hidden="true">
             <div class="footer-grid">
                 <div class="footer-col footer-brand">
-                    <a class="brand" href="/index.html"><span class="brand-name">yzxhha</span></a>
+                    <a class="brand" href="/"><span class="brand-name">yzxhha</span></a>
                     <p>
                         <span class="zh">零依赖 · 离线优先 · 全部 MIT</span>
                         <span class="en">Zero dependencies · offline first · all MIT</span>
@@ -226,10 +226,10 @@ FOOTER = """    <footer class="site-footer">
                 <div class="footer-col">
                     <h4><span class="zh">站点</span><span class="en">Site</span></h4>
                     <ul>
-                        <li><a href="/projects.html"><span class="zh">项目</span><span class="en">Projects</span></a></li>
-                        <li><a href="/about.html"><span class="zh">关于</span><span class="en">About</span></a></li>
-                        <li><a href="/log.html"><span class="zh">更新记录</span><span class="en">Log</span></a></li>
-                        <li><a href="/about.html#faq">FAQ</a></li>
+                        <li><a href="/projects"><span class="zh">项目</span><span class="en">Projects</span></a></li>
+                        <li><a href="/about"><span class="zh">关于</span><span class="en">About</span></a></li>
+                        <li><a href="/log"><span class="zh">更新记录</span><span class="en">Log</span></a></li>
+                        <li><a href="/about#faq">FAQ</a></li>
                     </ul>
                 </div>
 
@@ -238,14 +238,14 @@ FOOTER = """    <footer class="site-footer">
                     <ul>
                         <li><a href="/projects/douya-html-studio/">Douya HTML Studio</a></li>
                         <li><a href="/projects/douya-sdr-suite/">douya-sdr-suite</a></li>
-                        <li><a href="/projects.html">← <span class="zh">全部项目</span><span class="en">All projects</span></a></li>
+                        <li><a href="/projects">← <span class="zh">全部项目</span><span class="en">All projects</span></a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
                     <h4><span class="zh">联系</span><span class="en">Contact</span></h4>
                     <ul>
-                        <li><a href="/contact.html"><span class="zh">联系方式</span><span class="en">Contact</span></a></li>
+                        <li><a href="/contact"><span class="zh">联系方式</span><span class="en">Contact</span></a></li>
                         <li><a href="https://github.com/yzxhha" target="_blank" rel="noopener">GitHub</a></li>
                         <li><a href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener">Bilibili</a></li>
                     </ul>
@@ -392,8 +392,10 @@ def renumber(body):
 
 def build(path, title, desc, ogtitle, ogdesc, body, extra="", jsonld="", title_zh=None, title_en=None):
     body = renumber(body)
+    # Cloudflare Pages 开启了 Pretty URLs：对外地址无 .html 后缀，canonical 也按无后缀写
+    canonical_path = "/" if path.lstrip("/") == "index.html" else "/" + path.lstrip("/").replace(".html", "")
     html = HEAD_TPL.format(
-        title=title, desc=desc, path=path, ogtitle=ogtitle, ogdesc=ogdesc,
+        title=title, desc=desc, path=canonical_path, ogtitle=ogtitle, ogdesc=ogdesc,
         title_zh=title_zh or title, title_en=title_en or title,
         jsonld=jsonld, header=header_html(), body=body, footer=FOOTER, extra=extra,
     )
@@ -435,12 +437,12 @@ HOME_BODY = COUNTDOWN + HERO + "\n" + STATS + "\n" + FEATURED + "\n" + NOW_SECTI
                             <span class="en">All open source, all MIT, all ready offline. Full list and versions live on the projects page.</span>
                         </p>
                     </div>
-                    <a class="sec-more" href="/projects.html"><span class="zh">全部项目</span><span class="en">All projects</span> →</a>
+                    <a class="sec-more" href="/projects"><span class="zh">全部项目</span><span class="en">All projects</span> →</a>
                 </div>
                 <div class="actions">
-                    <a class="btn btn-primary" href="/projects.html"><span class="zh">查看项目清单</span><span class="en">Browse projects</span></a>
+                    <a class="btn btn-primary" href="/projects"><span class="zh">查看项目清单</span><span class="en">Browse projects</span></a>
                     <a class="btn btn-zip" href="https://github.com/yzxhha/yzxhha.github.io/archive/refs/heads/main.zip" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">⇩</span><span class="zh">下载整站离线包 (.zip)</span><span class="en">Download site bundle (.zip)</span></a>
-                    <a class="btn btn-ghost" href="/contact.html"><span class="zh">联系我</span><span class="en">Contact</span></a>
+                    <a class="btn btn-ghost" href="/contact"><span class="zh">联系我</span><span class="en">Contact</span></a>
                 </div>
             </div>
         </section>
@@ -649,31 +651,31 @@ build(
 <priority>1.0</priority>
 </url>
 <url>
-<loc>https://yzxhha.dpdns.org/projects.html</loc>
+<loc>https://yzxhha.dpdns.org/projects</loc>
 <lastmod>2027-01-02</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
 <url>
-<loc>https://yzxhha.dpdns.org/about.html</loc>
+<loc>https://yzxhha.dpdns.org/about</loc>
 <lastmod>2027-01-02</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>
 <url>
-<loc>https://yzxhha.dpdns.org/skills.html</loc>
+<loc>https://yzxhha.dpdns.org/skills</loc>
 <lastmod>2027-01-02</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
-<loc>https://yzxhha.dpdns.org/log.html</loc>
+<loc>https://yzxhha.dpdns.org/log</loc>
 <lastmod>2027-01-02</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>
 </url>
 <url>
-<loc>https://yzxhha.dpdns.org/contact.html</loc>
+<loc>https://yzxhha.dpdns.org/contact</loc>
 <lastmod>2027-01-02</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.7</priority>

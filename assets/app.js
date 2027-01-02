@@ -66,14 +66,17 @@
        2. 导航高亮：多页面结构下按 pathname 判定
        ========================================================== */
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href]'));
-    var here = location.pathname.replace(/\/index\.html$/, '/');
+    var here = location.pathname
+        .replace(/\/index\.html$/, '/')
+        .replace(/\.html$/, '');
 
     navLinks.forEach(function (link) {
         var href = link.getAttribute('href');
         if (!href || href.charAt(0) === '#') { return; }
         var target = href.split('#')[0].replace(/^\.\//, '/');
         if (target.charAt(0) !== '/') { target = '/' + target; }
-        var isIndex = target === '/' || target === '/index.html';
+        target = target.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+        var isIndex = target === '/';
         var active = isIndex ? (here === '/' || here === '/index.html') : (here === target);
         link.classList.toggle('is-active', active);
         if (active) { link.setAttribute('aria-current', 'page'); }
