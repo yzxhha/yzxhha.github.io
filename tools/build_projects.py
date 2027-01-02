@@ -399,7 +399,7 @@ def code_block(code):
 
 def head(title_zh, title_en, desc, canonical, depth):
     """depth：相对站点根的层级，项目详情页为 2，总览页为 1。"""
-    css = "/assets/style.css?v=10"
+    css = "/assets/style.css?v=11"
     p_css = "/projects/assets/projects.css?v=10"
     p_js = "/projects/assets/projects.js?v=6"
     return """<!DOCTYPE html>
@@ -430,17 +430,17 @@ def head(title_zh, title_en, desc, canonical, depth):
 <body>
     <header class="site-header">
         <div class="wrap header-inner">
-            <a class="brand" href="/">
-                <span class="dot" aria-hidden="true"></span>
+            <a class="brand" href="/index.html" aria-label="返回首页">
+                <span class="brand-avatar" aria-hidden="true"><img src="/assets/avatar.png" alt="yzxhha 的 GitHub 头像" width="36" height="36"></span>
                 <span class="brand-name">yzxhha</span>
             </a>
 
             <nav class="nav" aria-label="主导航">
-                <a href="/#projects"><span class="zh">项目</span><span class="en">Projects</span></a>
-                <a href="/#about"><span class="zh">关于</span><span class="en">About</span></a>
-                <a href="/#skills"><span class="zh">技能</span><span class="en">Skills</span></a>
-                <a href="/#log"><span class="zh">记录</span><span class="en">Log</span></a>
-                <a href="/#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
+                <a href="/projects.html"><span class="zh">项目</span><span class="en">Projects</span></a>
+                <a href="/about.html"><span class="zh">关于</span><span class="en">About</span></a>
+                <a href="/skills.html"><span class="zh">技能</span><span class="en">Skills</span></a>
+                <a href="/log.html"><span class="zh">记录</span><span class="en">Log</span></a>
+                <a href="/contact.html"><span class="zh">联系</span><span class="en">Contact</span></a>
             </nav>
 
             <div class="header-tools">
@@ -478,10 +478,10 @@ def foot():
                 <div class="footer-col">
                     <h4><span class="zh">站点</span><span class="en">Site</span></h4>
                     <ul>
-                        <li><a href="/#projects"><span class="zh">项目</span><span class="en">Projects</span></a></li>
-                        <li><a href="/projects/"><span class="zh">项目总览</span><span class="en">All projects</span></a></li>
-                        <li><a href="/#about"><span class="zh">关于</span><span class="en">About</span></a></li>
-                        <li><a href="/#log"><span class="zh">更新记录</span><span class="en">Log</span></a></li>
+                        <li><a href="/projects.html"><span class="zh">项目</span><span class="en">Projects</span></a></li>
+                        <li><a href="/projects.html"><span class="zh">项目总览</span><span class="en">All projects</span></a></li>
+                        <li><a href="/about.html"><span class="zh">关于</span><span class="en">About</span></a></li>
+                        <li><a href="/log.html"><span class="zh">更新记录</span><span class="en">Log</span></a></li>
                     </ul>
                 </div>
 
@@ -497,7 +497,7 @@ def foot():
                 <div class="footer-col">
                     <h4><span class="zh">联系</span><span class="en">Contact</span></h4>
                     <ul>
-                        <li><a href="mailto:wangminghan8888@outlook.com"><span class="zh">邮箱</span><span class="en">Email</span></a></li>
+                        <li><a href="/contact.html"><span class="zh">联系方式</span><span class="en">Contact</span></a></li>
                         <li><a href="https://github.com/yzxhha" target="_blank" rel="noopener">GitHub</a></li>
                         <li><a href="https://space.bilibili.com/3632319273371997" target="_blank" rel="noopener">Bilibili</a></li>
                     </ul>
@@ -837,9 +837,26 @@ def write_page(path, text):
     path.write_text(text, encoding="utf-8")
 
 
+REDIRECT = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>全部项目 · yzxhha</title>
+    <link rel="canonical" href="https://yzxhha.dpdns.org/projects.html">
+    <meta name="robots" content="noindex,follow">
+    <meta http-equiv="refresh" content="0; url=/projects.html">
+</head>
+<body style="font-family:system-ui,sans-serif;padding:40px">
+    <p>项目总览已移到 <a href="/projects.html">/projects.html</a>。</p>
+    <script>location.replace("/projects.html");</script>
+</body>
+</html>
+"""
+
+
 def main():
     out = ROOT / "projects"
-    write_page(out / "index.html", render_index())
+    write_page(out / "index.html", REDIRECT)
     for p in PROJECTS:
         d = out / p["slug"]
         d.mkdir(parents=True, exist_ok=True)

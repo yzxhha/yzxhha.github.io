@@ -1,0 +1,14 @@
+{
+  "name": "yzxhha-site",
+  "version": "11.0.0",
+  "private": true,
+  "description": "yzxhha.dpdns.org — 零依赖静态站（原生 HTML/CSS/JS，无构建依赖）",
+  "scripts": {
+    "prebuild": "node build.js",
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

@@ -1757,3 +1757,1295 @@ main {
         gap: 10px;
     }
 }
+
+/* ============================================================
+   v11 追加层（2027-01-02）
+   【内容修正】不涉及样式
+   【官方风样式】GitHub 官方配色 + 组件质感
+   【动效】入场 / 悬浮 / 数字滚动 / 平滑滚动
+   【装饰】分隔线 / 角标 / 网格纹理 / 悬浮 SVG / 引用块 / 列表标记
+   【春节皮肤】body.spring 覆盖变量 + 本地背景图 + 倒计时面板
+   【移动端修复】终端代码块横向滚动
+   ------------------------------------------------------------
+   本层只做“覆盖与新增”，不修改上面任何既有规则；
+   全部零依赖，不使用图片做纹理（背景图仅春节模式使用本地 assets/spring-bg.jpg）。
+   ============================================================ */
+
+/* ---------- 0. 官方配色（覆盖既有 token，保持旧类名可用） ---------- */
+:root {
+    /* 需求给定的官方风变量 */
+    --bg: #ffffff;
+    --bg-secondary: #f6f8fa;
+    --fg: #1f2328;
+    --fg-muted: #656d76;
+    --accent: #0969da;
+    --border: #d0d7de;
+    --card-bg: #ffffff;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+    /* 映射到站内既有 token，避免逐个改选择器 */
+    --bg-soft: var(--bg-secondary);
+    --bg-tint: #fbfcfd;
+    --panel: var(--card-bg);
+    --panel-2: #f6f8fa;
+    --line: #d8dee4;
+    --line-2: var(--border);
+    --ink: var(--fg);
+    --ink-dim: var(--fg-muted);
+    --ink-faint: #6e7781;
+    --ink-bright: #010409;
+    --accent-hover: #0757ba;
+    --accent-soft: rgba(9, 105, 218, 0.06);
+    --accent-line: rgba(9, 105, 218, 0.28);
+
+    --gold: #eacd76;
+    --gold-deep: #be8a2f;
+    --spring-red: #ff2121;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* ≈ ease-out */
+    --dur: 0.34s;
+}
+
+/* ---------- 1. 全局：平滑滚动 + 背景网格纹理 ---------- */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px; /* 锚点被 sticky 顶栏遮住的问题 */
+}
+
+body {
+    position: relative;
+    background-color: var(--bg);
+}
+
+/* 极淡网格背景（纯 CSS 渐变，非图片），不干扰阅读 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+        linear-gradient(to right, rgba(31, 35, 40, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 35, 40, 0.035) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 88%);
+    -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 88%);
+}
+
+/* 让内容压在纹理之上 */
+.progress,
+.site-header,
+main,
+.site-footer,
+.to-top {
+    position: relative;
+    z-index: 1;
+}
+
+/* 入场动画：fadeInUp */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -12px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(9, 105, 218, 0.35); }
+    70% { box-shadow: 0 0 0 10px rgba(9, 105, 218, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(9, 105, 218, 0); }
+}
+
+@keyframes shimmer {
+    from { background-position: -420px 0; }
+    to { background-position: 420px 0; }
+}
+
+/* 各板块依次入场（0.28s 起步，每级 +0.06s，总时长控制在 0.5s 内） */
+.hero-copy > *,
+.factsheet,
+.stats-strip,
+.sec-head {
+    animation: fadeInUp var(--dur) var(--ease) both;
+}
+
+.hero-copy > :nth-child(2) { animation-delay: 0.05s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.1s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.15s; }
+.hero-copy > :nth-child(5) { animation-delay: 0.2s; }
+.hero-copy > :nth-child(6) { animation-delay: 0.25s; }
+.factsheet { animation-delay: 0.12s; }
+
+/* ---------- 2. 顶栏：sticky + 毛玻璃 + 滚动阴影 ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(12px) saturate(1.6);
+    backdrop-filter: blur(12px) saturate(1.6);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.site-header.is-stuck {
+    box-shadow: 0 8px 24px -18px rgba(16, 24, 40, 0.45), 0 1px 0 rgba(16, 24, 40, 0.06);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* 左上角头像（替换原来的绿色状态圆点） */
+.brand-avatar {
+    position: relative;
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    isolation: isolate;
+}
+
+.brand-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    background: var(--bg-secondary);
+    transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.brand:hover .brand-avatar img {
+    transform: scale(1.08);
+    border-color: var(--accent-hover);
+}
+
+/* 光晕呼吸 */
+.brand-avatar::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    z-index: -1;
+    animation: pulseRing 3.2s var(--ease) infinite;
+}
+
+/* 头像右下角在线小绿点 */
+.brand-avatar::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1f883d;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px rgba(31, 136, 61, 0.25);
+}
+
+/* 导航项之间的装饰分隔点 */
+.nav .nav-sep {
+    align-self: center;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.28;
+    flex: 0 0 auto;
+}
+
+/* 多页面导航：当前页高亮（沿用既有 .is-active，再补一条下划线） */
+.nav a.is-active {
+    position: relative;
+}
+
+.nav a.is-active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+/* 春节模式切换按钮 */
+.season-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    font: inherit;
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+    background: var(--bg-secondary);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.season-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent-line);
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+.season-btn[aria-pressed="true"] {
+    color: #7a1f14;
+    border-color: rgba(234, 205, 118, 0.9);
+    background: linear-gradient(180deg, #fff6e0, #ffeccb);
+}
+
+.season-btn .sb-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: background var(--dur) var(--ease);
+}
+
+.season-btn[aria-pressed="true"] .sb-dot {
+    background: var(--spring-red);
+}
+
+/* ---------- 3. 按钮微交互 ---------- */
+.btn,
+.gh,
+.lang-btn,
+.to-top,
+.season-btn {
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+        color var(--dur) var(--ease), background var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.btn:active,
+.gh:active,
+.lang-btn:active,
+.to-top:active {
+    transform: scale(0.97);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--accent);
+    box-shadow: 0 1px 2px rgba(9, 105, 218, 0.25);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 16px -8px rgba(9, 105, 218, 0.6);
+}
+
+/* 离线包按钮：金色描边，与普通按钮区分 */
+.btn-zip {
+    border-color: rgba(190, 138, 47, 0.55);
+    background: linear-gradient(180deg, #fffdf6, #fdf4e2);
+    color: #6a4812;
+}
+
+.btn-zip:hover {
+    border-color: var(--gold-deep);
+    box-shadow: 0 6px 18px -10px rgba(190, 138, 47, 0.8);
+}
+
+.btn-zip .ico {
+    font-family: var(--mono);
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+/* ---------- 4. 装饰：渐变分隔线 / 悬浮 SVG / 引用块 / 列表标记 ---------- */
+.ornament {
+    height: 1px;
+    border: 0;
+    margin: clamp(26px, 4vw, 44px) 0;
+    background: linear-gradient(90deg, transparent, var(--line-2) 18%, var(--accent-line) 50%, var(--line-2) 82%, transparent);
+    position: relative;
+}
+
+.ornament::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.55;
+    box-shadow: 0 0 0 4px rgba(9, 105, 218, 0.08);
+}
+
+.ornament--tight {
+    margin: 18px 0;
+}
+
+/* 页脚前的装饰分隔线 */
+.ornament--footer {
+    margin: 0 auto clamp(18px, 3vw, 26px);
+    max-width: 980px;
+}
+
+/* 悬浮装饰图形：内联 SVG，极低透明度，纯装饰 */
+.deco {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    color: var(--accent);
+    opacity: 0.05;
+    width: clamp(90px, 12vw, 150px);
+    height: auto;
+}
+
+.deco--gear { top: 12px; right: 2%; }
+.deco--wave { bottom: 8px; left: 1%; }
+.deco--code { top: 40%; left: -8px; }
+
+.sec,
+.hero {
+    position: relative;
+    overflow: clip; /* 装饰图形不撑出横向滚动条 */
+}
+
+/* 引用块：粗竖线 + 引号装饰 */
+blockquote {
+    position: relative;
+    margin: clamp(16px, 2.4vw, 22px) 0;
+    padding: 14px 18px 14px 22px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--accent-soft);
+    color: var(--ink-dim);
+}
+
+blockquote::before {
+    content: "“";
+    position: absolute;
+    right: 12px;
+    top: -6px;
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.16;
+}
+
+/* 列表标记：小箭头 / 圆点 */
+.marked-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.marked-list > li {
+    position: relative;
+    padding-left: 18px;
+    margin: 8px 0;
+}
+
+.marked-list > li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.55;
+}
+
+.marked-list--arrow > li::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    background: none;
+    transform: rotate(-45deg);
+    top: 0.5em;
+}
+
+/* ---------- 5. 项目卡片：悬浮动效 + 伪元素角标 + 平台标签 ---------- */
+.card {
+    background: var(--card-bg);
+    border-color: var(--border);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+        border-color var(--dur) var(--ease);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px -16px rgba(16, 24, 40, 0.45);
+}
+
+.card:focus-within {
+    border-color: var(--accent);
+}
+
+/* 卡片右上角装饰角标：完全由伪元素生成，不新增 HTML 标签 */
+.project[data-badge]::after {
+    content: attr(data-badge);
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    padding: 2px 8px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+}
+
+/* 平台 / 版本标签（静态写在卡片里，移动端自动换行） */
+.platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.platforms span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--ink-dim);
+    background: var(--bg-secondary);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.platforms span::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.7;
+}
+
+.platforms span.is-rel::before {
+    background: var(--green, #1a7f37);
+}
+
+/* 精选卡片里的语言颜色圆点（第十三部分自动同步时使用） */
+.lang-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background: #8b949e;
+    vertical-align: middle;
+}
+
+/* ---------- 6. 数据条数字滚动 ---------- */
+.stat b[data-count] {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 7. 封面预览（hero 内）+ 骨架屏 + hover 放大 + 灯箱 ---------- */
+.cover-preview {
+    position: relative;
+    margin: clamp(14px, 2vw, 20px) 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #0d1117; /* 加载失败兜底背景色 */
+    cursor: zoom-in;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+        border-color var(--dur) var(--ease);
+}
+
+.cover-preview:hover {
+    transform: scale(1.015);
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px -22px rgba(13, 17, 23, 0.7);
+}
+
+.cover-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    /* 默认就可见：JS 失效、图片解码慢都不会白给一块黑 */
+}
+
+/* 骨架屏占位：图片加载完成前显示 */
+.cover-skeleton {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #161b22 20%, #232a33 38%, #161b22 56%);
+    background-size: 840px 100%;
+    /* 骨架屏：先闪烁，2.2s 后无论如何淡出，不依赖 JS */
+    animation: shimmer 1.4s linear infinite, skeletonOut 0.3s ease 2.2s forwards;
+}
+
+@keyframes skeletonOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+.cover-preview.is-ready .cover-skeleton {
+    display: none;
+}
+
+.cover-preview figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #c9d1d9;
+    background: linear-gradient(0deg, rgba(13, 17, 23, 0.92), rgba(13, 17, 23, 0));
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* 灯箱 */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vw;
+    background: rgba(13, 17, 23, 0.82);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    animation: fadeInUp 0.24s var(--ease) both;
+}
+
+.lightbox[hidden] {
+    display: none;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    box-shadow: 0 30px 80px -30px #000;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* ---------- 8. 春节倒计时面板 ---------- */
+.countdown {
+    display: none; /* 默认隐藏，春节模式再出现 */
+    margin: clamp(16px, 2.4vw, 22px) 0 0;
+    border-radius: 16px;
+    border: 1px solid rgba(234, 205, 118, 0.55);
+    background:
+        linear-gradient(180deg, rgba(255, 246, 214, 0.96), rgba(255, 232, 178, 0.9));
+    box-shadow: 0 18px 40px -30px rgba(122, 31, 20, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    padding: clamp(14px, 2vw, 18px) clamp(16px, 2.4vw, 22px);
+    animation: fadeInDown var(--dur) var(--ease) both;
+}
+
+body.spring .countdown {
+    display: block;
+}
+
+.countdown-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.countdown-head h2 {
+    font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+    letter-spacing: 0.02em;
+    color: #7a1f14;
+}
+
+.countdown-head .cd-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #7a1f14;
+    background: rgba(255, 33, 33, 0.1);
+    border: 1px solid rgba(255, 33, 33, 0.25);
+}
+
+.cd-units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(8px, 1.4vw, 14px);
+}
+
+.cd-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(234, 205, 118, 0.5);
+}
+
+.cd-unit b {
+    font-family: var(--mono);
+    font-size: clamp(1.3rem, 4.2vw, 2rem);
+    line-height: 1.1;
+    color: var(--spring-red);
+    font-variant-numeric: tabular-nums;
+    animation: pulseSoft 2.4s var(--ease) infinite;
+}
+
+.cd-unit span {
+    font-size: 0.7rem;
+    color: #8a5a10;
+    letter-spacing: 0.06em;
+}
+
+@keyframes pulseSoft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+}
+
+.countdown-foot {
+    margin-top: 8px;
+    font-size: 0.72rem;
+    color: #8a5a10;
+    letter-spacing: 0.04em;
+}
+
+.countdown.is-over .cd-units {
+    display: none;
+}
+
+.cd-done {
+    display: none;
+    font-family: var(--mono);
+    color: #b3121a;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.countdown.is-over .cd-done {
+    display: block;
+}
+
+/* ---------- 9. 联系页：卡片图标 + 表单 ---------- */
+.contact-item .icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.contact-item:hover .icon svg {
+    transform: rotate(-12deg) scale(1.08);
+}
+
+.contact-item .icon svg {
+    transition: transform var(--dur) var(--ease);
+}
+
+.contact-item .icon {
+    display: grid;
+    place-items: center;
+}
+
+.contact-note {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+}
+
+.form-card {
+    margin-top: clamp(20px, 3vw, 28px);
+    padding: clamp(18px, 2.4vw, 26px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.8vw, 16px);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field--full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+    letter-spacing: 0.02em;
+}
+
+.field input,
+.field textarea {
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--ink);
+    padding: 9px 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+        background var(--dur) var(--ease);
+    min-width: 0;
+}
+
+.field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.16);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.form-status {
+    font-size: 0.82rem;
+    min-height: 1.2em;
+}
+
+.form-status.is-ok { color: #1a7f37; }
+.form-status.is-err { color: #b3121a; }
+
+/* 按钮加载态 */
+.btn[data-loading="true"] {
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.btn[data-loading="true"] .ico {
+    display: inline-block;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- 10. 终端代码块移动端溢出修复（第五部分） ---------- */
+.terminal-box {
+    overflow-x: auto;
+    white-space: pre;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+
+/* ---------- 11. 春节主题皮肤（body.spring） ---------- */
+body.spring {
+    --bg: #FF2121;
+    --bg-soft: #FFB3A7;
+    --bg-secondary: #FFB3A7;
+    --bg-tint: rgba(255, 255, 255, 0.6);
+    --panel: rgba(255, 255, 255, 0.88);
+    --panel-2: rgba(255, 255, 255, 0.7);
+    --line: rgba(234, 205, 118, 0.4);
+    --line-2: rgba(234, 205, 118, 0.6);
+    --ink: #50616D;
+    --ink-dim: #6d5a3a;
+    --ink-faint: #8a6a3c;
+    --ink-bright: #2f2620;
+    --accent: #EACD76;
+    --accent-hover: #e0bd5e;
+    --accent-soft: rgba(234, 205, 118, 0.18);
+    --accent-line: rgba(234, 205, 118, 0.55);
+    --border: rgba(234, 205, 118, 0.4);
+    --card-bg: rgba(255, 255, 255, 0.92);
+
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(255, 33, 33, 0.55), rgba(255, 33, 33, 0.62)),
+        url("./spring-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* 图片缺失时的兜底：纯 CSS 红色细条纹 */
+body.spring.no-bg-image {
+    background-image:
+        linear-gradient(rgba(255, 33, 33, 0.4), rgba(255, 33, 33, 0.55)),
+        repeating-linear-gradient(135deg, #ff2121 0 14px, #f01919 14px 28px);
+}
+
+/* 春节模式：网格纹理换成红色细条纹 */
+body.spring::before {
+    opacity: 0.35;
+    background-image:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 28px);
+    mask-image: none;
+    -webkit-mask-image: none;
+}
+
+/* 内容卡片毛玻璃 */
+body.spring .card,
+body.spring .form-card,
+body.spring .factsheet,
+body.spring .feature,
+body.spring .contact-item,
+body.spring .stats-strip,
+body.spring .faq-item,
+body.spring .timeline li {
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border-color: rgba(234, 205, 118, 0.45);
+}
+
+/* 顶栏与页脚 */
+body.spring .site-header {
+    background: rgba(255, 246, 214, 0.8);
+    border-bottom-color: rgba(234, 205, 118, 0.6);
+}
+
+body.spring .site-header.is-stuck {
+    background: rgba(255, 246, 214, 0.92);
+    box-shadow: 0 10px 26px -20px rgba(120, 0, 0, 0.75);
+}
+
+body.spring .site-footer {
+    background: rgba(255, 246, 214, 0.75);
+    border-top-color: rgba(234, 205, 118, 0.55);
+    color: #6d5a3a;
+}
+
+body.spring .to-top {
+    background: #fff6d6;
+    border-color: rgba(234, 205, 118, 0.8);
+    color: #7a1f14;
+}
+
+/* 文字对比度兜底：浅金主色下，主按钮改用深红 */
+body.spring .btn-primary {
+    background: #b3121a;
+    color: #fff6d6;
+    border-color: #b3121a;
+    box-shadow: 0 6px 16px -10px rgba(179, 18, 26, 0.8);
+}
+
+body.spring .btn-primary:hover {
+    background: #9c0f17;
+}
+
+body.spring .btn {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(234, 205, 118, 0.7);
+    color: #7a1f14;
+}
+
+body.spring .btn-zip {
+    background: linear-gradient(180deg, #fff9e6, #ffe9b8);
+    color: #7a1f14;
+}
+
+/* 导航高亮 / 链接主色：浅金做底太淡，用深红保证可读 */
+body.spring .nav a.is-active {
+    color: #7a1f14;
+}
+
+body.spring .nav a.is-active::after {
+    background: #b3121a;
+}
+
+body.spring .brand-avatar img {
+    border-color: var(--gold);
+}
+
+body.spring .brand-avatar::before {
+    animation: none;
+    box-shadow: 0 0 0 4px rgba(234, 205, 118, 0.35), 0 0 18px rgba(234, 205, 118, 0.75);
+}
+
+/* 装饰元素同步切换 */
+body.spring .ornament {
+    background: linear-gradient(90deg, transparent, rgba(234, 205, 118, 0.35) 15%, #EACD76 50%, rgba(234, 205, 118, 0.35) 85%, transparent);
+}
+
+body.spring .ornament::after {
+    background: #fff6d6;
+    box-shadow: 0 0 0 4px rgba(234, 205, 118, 0.35);
+}
+
+body.spring .project[data-badge]::after {
+    color: #7a1f14;
+    background: rgba(255, 246, 214, 0.9);
+    border-color: rgba(234, 205, 118, 0.9);
+}
+
+body.spring .deco {
+    color: #b3121a;
+    opacity: 0.07;
+}
+
+body.spring .platforms span {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(234, 205, 118, 0.6);
+    color: #7a1f14;
+}
+
+body.spring .platforms span::before {
+    background: #b3121a;
+}
+
+body.spring blockquote {
+    background: rgba(255, 255, 255, 0.75);
+    border-left-color: #b3121a;
+}
+
+body.spring .stats-strip .stat b {
+    color: #7a1f14;
+}
+
+body.spring .field input,
+body.spring .field textarea {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(234, 205, 118, 0.65);
+    color: #50616D;
+}
+
+body.spring .field input:focus,
+body.spring .field textarea:focus {
+    border-color: #b3121a;
+    box-shadow: 0 0 0 3px rgba(179, 18, 26, 0.14);
+}
+
+/* ---------- 12. 响应式：新增组件的移动端适配 ---------- */
+@media (max-width: 860px) {
+    .deco--gear {
+        display: none; /* 窄屏留白更珍贵，只保留底部波形 */
+    }
+
+    .cd-unit b {
+        font-size: clamp(1.15rem, 6vw, 1.6rem);
+    }
+}
+
+@media (max-width: 640px) {
+    html {
+        scroll-padding-top: 112px;
+    }
+
+    .site-header .season-btn span.sb-text {
+        display: none; /* 窄屏只留色点，节省横向空间 */
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cover-preview figcaption {
+        font-size: 0.62rem;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .cd-units {
+        gap: 6px;
+    }
+
+    .cd-unit {
+        padding: 6px 2px;
+    }
+
+    .deco {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .btn-zip {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* 尊重系统的“减少动效”设置 */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    .hero-copy > *,
+    .factsheet,
+    .stats-strip,
+    .sec-head,
+    .countdown,
+    .lightbox {
+        animation: none !important;
+    }
+
+    .card:hover,
+    .btn:hover,
+    .cover-preview:hover {
+        transform: none;
+    }
+
+    .cd-unit b { animation: none; }
+}
+
+/* ---------- 13. GitHub 同步列表（projects.html） ---------- */
+.gh-repos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 10px;
+}
+
+.gh-repo {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "dot name meta"
+        "dot desc meta";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        box-shadow var(--dur) var(--ease);
+}
+
+.gh-repo:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 26px -20px rgba(16, 24, 40, 0.5);
+}
+
+.gh-repo .lang-dot {
+    grid-area: dot;
+    margin: 0;
+    align-self: center;
+}
+
+.gh-repo b {
+    grid-area: name;
+    font-size: 0.92rem;
+    font-family: var(--mono);
+    color: var(--ink);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.gh-repo .gh-desc {
+    grid-area: desc;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gh-repo .gh-meta {
+    grid-area: meta;
+    font-size: 0.74rem;
+    font-family: var(--mono);
+    color: var(--ink-dim);
+    white-space: nowrap;
+}
+
+/* 语言 / 邮箱这类“一个元素带两个语言版本”的写法需要补一条，避免两种语言同时出现 */
+[data-lang="zh"] .handle.en,
+[data-lang="en"] .handle.zh {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .gh-repo {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "dot name"
+            "dot desc"
+            "dot meta";
+    }
+
+    .gh-repo .gh-desc {
+        white-space: normal;
+    }
+}
+
+/* ---------- 14. 春节模式可读性收尾 ----------
+   需求给定的春节色板里 --fg 是 #50616D，落在 #FF2121 上对比度不足；
+   这里按「红底用米金浅字、白卡用深字」拆分，既保留色板又能正常阅读。 */
+body.spring {
+    --ink: #fff6d6;
+    --ink-bright: #fffdf3;
+    --ink-dim: rgba(255, 246, 214, 0.86);
+    --ink-faint: rgba(255, 246, 214, 0.7);
+    --accent: #ffe3a1;
+    --accent-hover: #ffd98a;
+    color: var(--ink);
+}
+
+body.spring .site-header,
+body.spring .site-footer {
+    --ink: #6d5a3a;
+    --ink-dim: #7a6644;
+    --ink-faint: #8a6a3c;
+}
+
+/* 毛玻璃白卡内部恢复深色文字 */
+body.spring .card,
+body.spring .factsheet,
+body.spring .feature,
+body.spring .stats-strip,
+body.spring .form-card,
+body.spring .contact-item,
+body.spring .faq-item,
+body.spring .gh-repo,
+body.spring .timeline li,
+body.spring .index-table-wrap {
+    --ink: #4a5a63;
+    --ink-bright: #2f2620;
+    --ink-dim: #6d5a3a;
+    --ink-faint: #8a6a3c;
+    --accent: #b3121a;
+    --accent-hover: #9c0f17;
+    --accent-soft: rgba(179, 18, 26, 0.07);
+    --accent-line: rgba(179, 18, 26, 0.3);
+    color: #4a5a63;
+}
+
+body.spring .sec-head h2,
+body.spring .sec-copy p,
+body.spring .hero h1,
+body.spring .intro,
+body.spring .facts b,
+body.spring .principle h4,
+body.spring .principle p {
+    color: var(--ink);
+}
+
+body.spring .sec-copy p,
+body.spring .intro {
+    color: var(--ink-dim);
+}
+
+body.spring .sec-no,
+body.spring .kicker {
+    color: var(--ink-faint);
+}
+
+/* 金色标题在红底上压一层深色阴影，边缘更清楚 */
+body.spring .hero h1 {
+    text-shadow: 0 1px 0 rgba(122, 31, 20, 0.35), 0 8px 24px rgba(122, 31, 20, 0.25);
+}
+
+body.spring .deco {
+    color: #fff6d6;
+    opacity: 0.12;
+}
+
+body.spring .nav .nav-sep {
+    background: #b3121a;
+    opacity: 0.4;
+}
+
+body.spring .footer-meta,
+body.spring .footer-col a,
+body.spring .footer-brand p {
+    color: #7a6644;
+}
+
+body.spring .hero-copy .role {
+    color: #ffe3a1;
+}
+
+body.spring .marked-list > li::before,
+body.spring .platforms span::before {
+    background: #b3121a;
+}
+
+/* 春节模式下主按钮必须是红底，不能被通用 .btn 的浅色覆盖 */
+body.spring .btn.btn-primary {
+    background: #b3121a;
+    border-color: #b3121a;
+    color: #fff6d6;
+}
+
+body.spring .btn.btn-primary:hover {
+    background: #9c0f17;
+}
+
+/* 关于页主栏独占（Now 卡片已搬到首页） */
+.about-grid--full {
+    grid-template-columns: minmax(0, 1fr);
+}

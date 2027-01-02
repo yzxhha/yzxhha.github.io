@@ -1,0 +1,91 @@
+{
+  "updatedAt": "2027-01-02T00:00:00Z",
+  "owner": "yzxhha",
+  "count": 7,
+  "projects": [
+    {
+      "name": "douya-html-studio",
+      "title": "douya html studio",
+      "desc": "Douya HTML Studio - a free, offline drag-and-drop HTML page builder for Windows and Android. 豆芽HTML编辑器：零代码拖拽做网页，导出单个 HTML 文件。",
+      "stars": 2,
+      "issues": 7,
+      "lang": "JavaScript",
+      "langColor": "#f1e05a",
+      "updated": "2027-01-01T15:34:57Z",
+      "url": "https://github.com/yzxhha/douya-html-studio",
+      "homepage": ""
+    },
+    {
+      "name": "douya-sdr-suite",
+      "title": "douya sdr suite",
+      "desc": "豆芽SDR套件：跨平台开源 SDR 全功能套件（17 个模块 / 8 类解码器，32 款内置设备 + 通用兜底 + RTL-TCP 网络无线电）。Releases 提供两个下载即用的成品程序：Windows 桌面版 douya-sdr-suite-1.0.2-windows-x64.exe 与 安卓版 douya-sdr-suite-1.0.2-android.apk，免安装、无需 Python 或 Android 构建环境。",
+      "stars": 1,
+      "issues": 0,
+      "lang": "Python",
+      "langColor": "#3572A5",
+      "updated": "2027-01-01T07:03:48Z",
+      "url": "https://github.com/yzxhha/douya-sdr-suite",
+      "homepage": ""
+    },
+    {
+      "name": "douya-freq-log",
+      "title": "douya freq log",
+      "desc": "Offline Windows desktop app for logging amateur radio monitoring sessions.",
+      "stars": 0,
+      "issues": 0,
+      "lang": "Python",
+      "langColor": "#3572A5",
+      "updated": "2026-12-29T12:00:35Z",
+      "url": "https://github.com/yzxhha/douya-freq-log",
+      "homepage": ""
+    },
+    {
+      "name": "esp32-sdr-console",
+      "title": "esp32 sdr console",
+      "desc": "",
+      "stars": 0,
+      "issues": 0,
+      "lang": "Python",
+      "langColor": "#3572A5",
+      "updated": "2026-12-29T13:08:17Z",
+      "url": "https://github.com/yzxhha/esp32-sdr-console",
+      "homepage": ""
+    },
+    {
+      "name": "Fully-automatic-Python-packaging-tool",
+      "title": "Python packaging tool",
+      "desc": "One-click packaging",
+      "stars": 1,
+      "issues": 0,
+      "lang": "Python",
+      "langColor": "#3572A5",
+      "updated": "2026-11-07T03:16:23Z",
+      "url": "https://github.com/yzxhha/Fully-automatic-Python-packaging-tool",
+      "homepage": ""
+    },
+    {
+      "name": "Drosophila-brain-cells-AI",
+      "title": "Drosophila brain cells AI",
+      "desc": "果蝇脑细胞AI",
+      "stars": 0,
+      "issues": 0,
+      "lang": "Python",
+      "langColor": "#3572A5",
+      "updated": "2026-09-30T11:19:59Z",
+      "url": "https://github.com/yzxhha/Drosophila-brain-cells-AI",
+      "homepage": ""
+    },
+    {
+      "name": "yzxhha.github.io",
+      "title": "yzxhha.github.io",
+      "desc": "",
+      "stars": 1,
+      "issues": 0,
+      "lang": "HTML",
+      "langColor": "#e34c26",
+      "updated": "2027-01-01T13:19:09Z",
+      "url": "https://github.com/yzxhha/yzxhha.github.io",
+      "homepage": ""
+    }
+  ]
+}
